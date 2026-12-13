@@ -1,5 +1,5 @@
 /* Hallmark · redesign: full · editorial · brand: emerald · shape: project notes · v2.0.0 */
-/* Put the working projects beside the introduction and give each section a layout suited to its content. */
+/* Treat each section as a stop in the same scene. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -22,7 +22,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
     --color-paper: #f2f7f5;
     --color-ink: #10241e;
     --color-muted: #435b52;
@@ -31,13 +31,35 @@
     --color-on-emerald: #f2f7f5;
     --color-emerald-soft: #d2e9e0;
     --color-emerald-line: #70a694;
-    --color-lime: #d9f99d;
-    --color-lime-hover: #c5eb7d;
+    --color-lime: #8dffd4;
+    --color-lime-hover: #c3ffe8;
     --color-blue: #dfedf7;
     --color-blue-ink: #16445d;
     --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-display: 'Outfit', system-ui, sans-serif;
     --nav-height: 4.5rem;
+    --portfolio-graphite: #090c10;
+    --portfolio-ivory: #f5f4ed;
+    --portfolio-muted: #d7dbd5;
+    --portfolio-shadow: rgb(16 15 15 / 95%);
+    --portfolio-shade: rgb(16 15 15 / 66%);
+    --portfolio-clear: rgb(16 15 15 / 0%);
+    --portfolio-viewport: calc(100svh - var(--nav-height));
+    --scene-ink: rgb(6 10 14 / 94%);
+    --scene-veil: rgb(6 10 14 / 82%);
+    --scene-edge: rgb(141 255 212 / 35%);
+    --portfolio-scrim: linear-gradient(
+      90deg,
+      var(--portfolio-shadow) 12%,
+      var(--portfolio-shade) 45%,
+      var(--portfolio-clear) 72%
+    );
+    --portfolio-mobile-scrim: linear-gradient(
+      0deg,
+      var(--portfolio-graphite),
+      var(--portfolio-shadow) 34%,
+      var(--portfolio-clear) 88%
+    );
   }
 
   html {
@@ -74,27 +96,9 @@
     @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;
   }
 
-  .section-space {
-    @apply py-14 sm:py-20 lg:py-24;
-  }
-
   .section-heading {
     @apply text-4xl font-semibold leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl;
     text-wrap: balance;
-  }
-
-  .section-split {
-    @apply grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12;
-  }
-
-  .section-illustration {
-    @apply mt-4 h-auto w-full max-w-[17rem] text-emerald sm:max-w-xs;
-  }
-
-  .section-illustration--dark {
-    @apply text-emerald-soft;
-    --art-paper: var(--color-ink);
-    --art-mint: var(--color-emerald);
   }
 
   .site-nav {
@@ -122,94 +126,321 @@ app-navbar {
   display: contents;
 }
 
-.hero-name {
-  font-size: clamp(3.25rem, 12.3vw, 11rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.83;
+.nav-link[aria-current='location'] {
+  color: var(--color-lime);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
-.hero-name span {
+.portfolio-stop {
+  position: relative;
   display: block;
 }
 
-.hero-name span + span {
-  margin-inline-start: clamp(0rem, 7vw, 7rem);
+app-footer {
+  display: block;
+  position: relative;
+}
+.scene-nav,
+.scene-footer {
+  background: var(--portfolio-graphite);
+}
+.scene-nav {
+  border-block-end: 1px solid var(--scene-edge);
 }
 
-@media (max-width: 39.99rem) {
-  .hero-name span + span {
-    margin-inline-start: 0;
-  }
+.portfolio-section {
+  position: relative;
+  color: var(--portfolio-ivory);
+}
+.portfolio-layout {
+  position: relative;
+  isolation: isolate;
+  max-inline-size: 72rem;
+}
+.portfolio-heading,
+.portfolio-content {
+  margin-inline: auto;
+  position: relative;
+  isolation: isolate;
+}
+.portfolio-heading {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  padding-block-end: 1.45rem;
+  text-shadow: 0 3px 14px var(--portfolio-graphite);
+}
+.portfolio-heading .section-heading {
+  font-size: clamp(2.4rem, 5.5vw, 4.65rem);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.portfolio-heading p {
+  max-inline-size: 48ch;
+}
+.portfolio-content {
+  max-inline-size: 42rem;
+  line-height: 1.65;
+}
+.portfolio-content--compact {
+  max-inline-size: 38rem;
+  text-align: center;
+}
+.portfolio-content--compact > div {
+  justify-content: center;
+}
+.portfolio-content--compact .text-link {
+  margin-inline: auto;
+}
+.portfolio-muted {
+  color: var(--portfolio-muted);
 }
 
-.project-preview {
-  display: none;
+/* Keep the contrast layer behind every chapter, including during entry. */
+.portfolio-layout::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 14svh auto -3rem 50%;
+  inline-size: min(81rem, max(142%, 72rem));
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--scene-veil) 24%,
+    var(--scene-ink) 50%,
+    var(--scene-veil) 76%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    transparent,
+    black 17svh,
+    black calc(100% - 3rem),
+    transparent
+  );
+}
+.part-name {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-lime);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.72rem;
+}
+.part-name::before,
+.part-name::after {
+  content: '';
+  inline-size: 1.75rem;
+  block-size: 1px;
+  background: currentColor;
+}
+.request-pair,
+.rag-steps {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--color-lime);
+  font-size: 0.9rem;
+  margin-block: 1rem;
+}
+.rag-steps {
+  flex-direction: column;
+  gap: 0.5rem;
+  counter-reset: step;
+}
+.rag-steps li {
+  flex: 1;
+  border-block-start: 1px solid var(--scene-edge);
+  padding-block-start: 0.75rem;
+}
+.rag-steps li::before {
+  counter-increment: step;
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-weight: 700;
+}
+.career-step,
+.study-step {
+  padding-block: 1.6rem;
+  display: grid;
+  gap: 1rem;
+}
+.career-step {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+.study-step {
+  gap: 0.25rem;
+  text-align: center;
+  justify-items: center;
+}
+.study-step + .study-step {
+  border-top: 1px solid var(--scene-edge);
+}
+#contact .portfolio-layout {
+  --case-height: clamp(40svh, 100svh - 23.75rem, 55svh);
+  padding-block: var(--case-height) 1rem;
+}
+#contact .portfolio-layout::before {
+  inset-block-start: calc(var(--case-height) - 10svh);
+}
+#contact .portfolio-heading {
+  padding-bottom: 0.8rem;
+}
+#contact .portfolio-heading h2 {
+  font-size: clamp(2rem, 4vw, 3.8rem);
 }
 
-@media (min-width: 56rem) and (min-height: 39rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .project-track {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-  }
+#contact .portfolio-content > .text-link {
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+}
+#skills dt,
+.career-step > div:first-child p:first-child,
+.study-step > p:first-child {
+  color: var(--color-lime);
+}
 
-  .project-chapter {
-    display: flex;
-    min-block-size: clamp(25rem, 54svh, 36rem);
-    flex-direction: column;
-    justify-content: center;
-  }
+.scene-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: var(--portfolio-viewport);
+  padding-block: clamp(13rem, 34svh, 25rem) clamp(2.5rem, 6svh, 4rem);
+}
+.scene-sheet > .portfolio-content {
+  width: 100%;
+}
 
-  .project-preview {
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .portfolio-scene:not(.static-portfolio) [data-scene-stop='top'] {
+    min-block-size: max(42rem, 145svh);
+  }
+  .portfolio-scene:not(.static-portfolio) .hero-intro,
+  .portfolio-scene:not(.static-portfolio) .scene-sheet {
     position: sticky;
-    inset-block-start: calc(var(--nav-height) + 1.25rem);
+    inset-block-start: var(--sheet-top, var(--nav-height));
+  }
+  .portfolio-scene:not(.static-portfolio) .scene-frame:not(#contact)::after {
+    content: '';
     display: block;
-    align-self: start;
-    margin-block: 2.5rem;
+    block-size: 32svh;
   }
-
-  .project-preview-card {
-    min-block-size: 22rem;
-  }
-
-  .project-preview-ready .project-preview-scene {
-    animation: project-scene-enter 240ms ease-out both;
-  }
-
-  @keyframes project-scene-enter {
-    from {
-      transform: translateY(0.5rem);
-    }
-    to {
-      transform: none;
-    }
+  .scene-sheet:has(:focus-visible),
+  .scene-sheet:has(:focus-visible) *,
+  .hero-copy:has(:focus-visible) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
-
-@supports (animation-timeline: view()) {
-  @media (min-width: 40rem) and (prefers-reduced-motion: no-preference) {
-    :is(app-about, app-experience, app-skills, app-education)
-      > section
-      > .section-container {
-      animation: chapter-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-
-    @keyframes chapter-enter {
-      from {
-        transform: translateY(0.75rem);
-      }
-      to {
-        transform: none;
-      }
-    }
+@media (max-width: 40rem) {
+  .career-step {
+    grid-template-columns: 1fr;
   }
+  .rag-steps {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .rag-steps li::before {
+    display: inline;
+    margin-right: 0.75rem;
+  }
+  .portfolio-heading {
+    padding-block-end: 1.5rem;
+  }
+}
+.portfolio-stop:last-child .portfolio-section {
+  min-block-size: var(--portfolio-viewport);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Static frames stay in document order without requiring the animation bundle. */
+.portfolio-scene:not(.has-portfolio-world) .portfolio-stop {
+  background: var(--portfolio-graphite);
+}
+
+.portfolio-stop[data-scene-stop='about'] {
+  --part-image: url('/illustrations/assembly/about.jpg');
+  --part-portrait: url('/illustrations/assembly/about-portrait.jpg');
+}
+.portfolio-stop[data-scene-stop='projects'] {
+  --part-image: url('/illustrations/assembly/projects.jpg');
+  --part-portrait: url('/illustrations/assembly/projects-portrait.jpg');
+}
+.portfolio-stop[data-scene-stop='ai'] {
+  --part-image: url('/illustrations/assembly/ai.jpg');
+  --part-portrait: url('/illustrations/assembly/ai-portrait.jpg');
+}
+.portfolio-stop[data-scene-stop='experience'] {
+  --part-image: url('/illustrations/assembly/experience.jpg');
+  --part-portrait: url('/illustrations/assembly/experience-portrait.jpg');
+}
+.portfolio-stop[data-scene-stop='skills'] {
+  --part-image: url('/illustrations/assembly/skills.jpg');
+  --part-portrait: url('/illustrations/assembly/skills-portrait.jpg');
+}
+.portfolio-stop[data-scene-stop='education'] {
+  --part-image: url('/illustrations/assembly/education.jpg');
+  --part-portrait: url('/illustrations/assembly/education-portrait.jpg');
+}
+.portfolio-stop[data-scene-stop='contact'] {
+  --part-image: url('/illustrations/assembly/contact.jpg');
+  --part-portrait: url('/illustrations/assembly/contact-portrait.jpg');
+}
+
+.portfolio-stop::before {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--portfolio-viewport);
+  background:
+    linear-gradient(transparent 27%, var(--portfolio-graphite) 78%),
+    var(--part-image) center top / cover no-repeat;
+}
+
+@media (max-aspect-ratio: 3/5) {
+  .portfolio-stop::before {
+    --part-image: var(--part-portrait);
+  }
+}
+.static-portfolio .portfolio-stop::before {
+  content: '';
+}
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .portfolio-stop::before {
+    content: '';
+  }
+}
+
+.fan-toggle {
+  display: none;
+}
+.has-portfolio-world .fan-toggle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 38svh;
+  right: max(1.25rem, 50% - 34svh);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--color-lime);
+  background: var(--scene-ink);
+  border: 1px solid var(--color-emerald-line);
+}
+.fan-toggle:hover {
+  background: var(--color-ink);
+}
+@media (max-width: 40rem) {
+  .has-portfolio-world .fan-toggle {
+    right: 1rem;
+    top: calc(var(--case-height) - 4.25rem);
   }
 }

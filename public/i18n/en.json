@@ -15,10 +15,20 @@
     "ariaLangSwitch": "Switch to Italian",
     "ai": "AI"
   },
+  "hardware": {
+    "about": "CPU",
+    "projects": "M.2 SSD",
+    "ai": "Graphics card",
+    "experience": "RAM",
+    "skills": "CPU cooler",
+    "education": "Power supply",
+    "contact": "Case",
+    "stop": "Stop fans",
+    "start": "Start fans"
+  },
   "hero": {
     "description": "I design Angular applications, integrate APIs and build agents that work with verifiable sources.",
     "projectsCta": "View projects",
-    "experienceCta": "Experience",
     "roleTag": "Full-stack development and AI systems"
   },
   "about": {
@@ -120,10 +130,12 @@
     "title": "Selected projects",
     "angular": {
       "description": "A reusable Angular starter with Signals, SSR, hydration, deferred loading, Signal Forms, translations, SEO and tests already configured.",
-      "stack": "Inside the starter"
+      "stack": "Inside the starter",
+      "summary": "An Angular starter with server-side rendering, tests and translations."
     },
     "requestLock": {
-      "description": "An Angular library that coordinates UI state when several HTTP requests belong to the same flow. It uses Signals, HttpContext and a functional interceptor."
+      "description": "An Angular library that coordinates UI state when several HTTP requests belong to the same flow. It uses Signals, HttpContext and a functional interceptor.",
+      "summary": "Keeps Angular controls locked while parallel HTTP requests are in progress."
     },
     "viewProject": "Repository",
     "liveDemo": "Live demo",
@@ -142,16 +154,17 @@
     "upcoming": {
       "heading": "Coming soon",
       "status": "In development",
-      "description": "I’m building a chat interface for PDF collections. The agent finds relevant passages, checks whether they support the answer and cites the original pages."
+      "description": "I’m building a chat interface for PDF collections. The agent finds relevant passages, checks whether they support the answer and cites the original pages.",
+      "summary": "A chat that answers questions about PDFs and cites the original pages."
     },
     "preview": {
-      "title": "Project chapters",
       "requestA": "Request A",
       "requestB": "Request B",
       "retrieve": "Retrieve relevant passages",
       "verify": "Check whether the sources support the answer",
       "cite": "Cite the original pages"
-    }
+    },
+    "details": "Details"
   },
   "education": {
     "title": "Education background",
@@ -174,7 +187,7 @@
     }
   },
   "contact": {
-    "title": "Let’s talk full-stack development",
+    "title": "Contact",
     "description": "I’m available for senior roles and collaborations on full-stack applications, Angular architecture and AI systems.",
     "ariaMail": "Contact me by email",
     "ariaLinkedIn": "Connect with Salvatore Di Genua on LinkedIn (opens in a new tab)"

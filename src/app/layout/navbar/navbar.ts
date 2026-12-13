@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
 import { LanguageService } from '../../core/i18n/language.service';
 
@@ -13,6 +13,7 @@ interface NavLink {
   templateUrl: './navbar.html',
 })
 export class NavbarComponent {
+  readonly activeSection = input('top');
   readonly isOpen = signal(false);
   readonly languageService = inject(LanguageService);
   readonly links: NavLink[] = [

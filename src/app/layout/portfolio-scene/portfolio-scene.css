@@ -1,0 +1,76 @@
+/* Hallmark · portfolio scene · v2.0.0 */
+/* Keep the camera behind the sections across the full viewport. */
+:host {
+  display: block;
+}
+
+.portfolio-scene {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  background-color: var(--portfolio-graphite);
+}
+
+.portfolio-stage {
+  position: sticky;
+  inset-block-start: var(--nav-height);
+  z-index: -1;
+  block-size: var(--portfolio-viewport);
+  margin-block-end: calc(-1 * var(--portfolio-viewport));
+  overflow: clip;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 63% 31%,
+    #243538,
+    #0d141a 47%,
+    var(--portfolio-graphite) 77%
+  );
+}
+
+.portfolio-stage canvas,
+.portfolio-stage img,
+.portfolio-stage::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.portfolio-stage canvas {
+  display: block;
+}
+
+.portfolio-stage img {
+  object-fit: cover;
+  object-position: 69% center;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .portfolio-scene:not(.static-portfolio) .portfolio-stage img,
+  .portfolio-scene:not(.static-portfolio) .portfolio-stage::after {
+    display: none;
+  }
+}
+
+.portfolio-stage::after {
+  background: var(--portfolio-scrim);
+
+  content: '';
+}
+
+@media (max-width: 55.99rem) {
+  .portfolio-stage::after {
+    background: var(--portfolio-mobile-scrim);
+  }
+}
+
+.has-portfolio-world .portfolio-stage::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--color-lime);
+  transform-origin: left;
+  transform: scaleX(var(--scene-progress, 0));
+}

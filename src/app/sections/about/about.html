@@ -1,16 +1,19 @@
 <section
   id="about"
-  class="section-space border-b border-line"
+  class="portfolio-section scene-frame"
   aria-labelledby="about-title"
 >
-  <div class="section-container section-split items-start">
-    <div>
+  <div class="section-container portfolio-layout scene-sheet">
+    <header class="portfolio-heading">
+      <span class="part-name" aria-hidden="true">
+        01 / {{ 'hardware.about' | transloco }}
+      </span>
       <h2 id="about-title" class="section-heading">
         {{ 'about.title' | transloco }}
       </h2>
-      <p class="mt-4 flex items-center gap-2 text-muted">
+      <p class="mt-4 flex items-center gap-2 portfolio-muted">
         <svg
-          class="size-5 shrink-0 text-emerald"
+          class="size-5 shrink-0 text-emerald-soft"
           viewBox="0 0 24 24"
           aria-hidden="true"
           focusable="false"
@@ -19,18 +22,8 @@
         </svg>
         {{ profile.location }}
       </p>
-      <svg
-        class="section-illustration"
-        viewBox="0 0 360 232"
-        width="360"
-        height="232"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <use href="/illustrations/portfolio-sections.svg#profile"></use>
-      </svg>
-    </div>
-    <div class="border-y border-emerald-line bg-emerald-soft p-5 sm:p-8">
+    </header>
+    <div class="portfolio-content portfolio-content--compact">
       <p class="max-w-prose text-lg leading-relaxed">
         {{ profile.summary | transloco }}
       </p>
@@ -39,7 +32,7 @@
           [href]="profile.linkedin"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-link text-emerald"
+          class="text-link text-emerald-soft"
           [attr.aria-label]="'about.ariaLinkedIn' | transloco"
         >
           LinkedIn
@@ -48,7 +41,7 @@
           [href]="profile.github"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-link text-emerald"
+          class="text-link text-emerald-soft"
           [attr.aria-label]="'about.ariaGitHub' | transloco"
         >
           GitHub
@@ -61,11 +54,11 @@
           <div
             class="flex min-w-0 flex-col-reverse justify-end px-2 first:pl-0 sm:px-4"
           >
-            <dt class="mt-1 break-words text-sm text-muted">
+            <dt class="mt-1 break-words text-sm portfolio-muted">
               {{ stat.key | transloco }}
             </dt>
             <dd
-              class="font-display text-3xl font-semibold tabular-nums text-emerald sm:text-4xl"
+              class="font-display text-3xl font-semibold tabular-nums text-emerald-soft sm:text-4xl"
             >
               {{ stat.value }}
             </dd>

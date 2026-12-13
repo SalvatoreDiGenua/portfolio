@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, model } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
 import { PROFILE } from '../../core/profile.data';
 
@@ -8,5 +8,6 @@ import { PROFILE } from '../../core/profile.data';
   templateUrl: './contact.html',
 })
 export class ContactComponent {
+  readonly paused = model(false);
   readonly profile = PROFILE;
 }

@@ -15,10 +15,20 @@
     "ariaLangSwitch": "Passa all'inglese",
     "ai": "AI"
   },
+  "hardware": {
+    "about": "CPU",
+    "projects": "SSD M.2",
+    "ai": "Scheda video",
+    "experience": "RAM",
+    "skills": "Dissipatore",
+    "education": "Alimentatore",
+    "contact": "Case",
+    "stop": "Ferma le ventole",
+    "start": "Avvia le ventole"
+  },
   "hero": {
     "description": "Progetto applicazioni Angular, integro API e sviluppo agenti che lavorano su fonti verificabili.",
     "projectsCta": "Vedi i progetti",
-    "experienceCta": "Esperienza",
     "roleTag": "Sviluppo full stack e sistemi AI"
   },
   "about": {
@@ -120,10 +130,12 @@
     "title": "Progetti selezionati",
     "angular": {
       "description": "Uno starter Angular riutilizzabile con Signals, SSR, hydration, caricamento differito, Signal Forms, traduzioni, SEO e test già configurati.",
-      "stack": "Dentro lo starter"
+      "stack": "Dentro lo starter",
+      "summary": "Una base per applicazioni Angular con rendering sul server, test e traduzioni."
     },
     "requestLock": {
-      "description": "Una libreria Angular che coordina lo stato dell’interfaccia quando più richieste HTTP fanno parte dello stesso flusso. Usa Signals, HttpContext e un interceptor funzionale."
+      "description": "Una libreria Angular che coordina lo stato dell’interfaccia quando più richieste HTTP fanno parte dello stesso flusso. Usa Signals, HttpContext e un interceptor funzionale.",
+      "summary": "Coordina il blocco dei controlli durante richieste HTTP parallele in Angular."
     },
     "viewProject": "Repository",
     "liveDemo": "Demo live",
@@ -142,16 +154,17 @@
     "upcoming": {
       "heading": "In arrivo",
       "status": "In sviluppo",
-      "description": "Sto sviluppando una chat per interrogare raccolte di PDF. L’agente cerca i passaggi pertinenti, verifica se sostengono la risposta e cita le pagine originali."
+      "description": "Sto sviluppando una chat per interrogare raccolte di PDF. L’agente cerca i passaggi pertinenti, verifica se sostengono la risposta e cita le pagine originali.",
+      "summary": "Una chat che risponde sui PDF e cita le pagine da cui ricava le informazioni."
     },
     "preview": {
-      "title": "Progetti in sequenza",
       "requestA": "Richiesta A",
       "requestB": "Richiesta B",
       "retrieve": "Ricerca dei passaggi pertinenti",
       "verify": "Verifica del supporto delle fonti",
       "cite": "Citazioni delle pagine originali"
-    }
+    },
+    "details": "Dettagli"
   },
   "education": {
     "title": "Percorso di studi",
@@ -174,7 +187,7 @@
     }
   },
   "contact": {
-    "title": "Parliamo di sviluppo full stack",
+    "title": "Contatti",
     "description": "Sono disponibile per ruoli senior e collaborazioni su applicazioni full stack, architettura Angular e sistemi AI.",
     "ariaMail": "Contattami via email",
     "ariaLinkedIn": "Connettiti con Salvatore Di Genua su LinkedIn (apre in una nuova scheda)"

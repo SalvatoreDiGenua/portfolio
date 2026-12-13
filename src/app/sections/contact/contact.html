@@ -1,25 +1,41 @@
 <section
   id="contact"
-  class="section-space bg-ink text-emerald-foreground"
+  class="portfolio-section scene-frame"
   aria-labelledby="contact-title"
 >
-  <div class="section-container section-split items-center">
-    <div>
+  <div class="section-container portfolio-layout scene-sheet">
+    <button
+      class="fan-toggle"
+      type="button"
+      (click)="paused.set(!paused())"
+      [attr.aria-label]="
+        (paused() ? 'hardware.start' : 'hardware.stop') | transloco
+      "
+      [title]="(paused() ? 'hardware.start' : 'hardware.stop') | transloco"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        @if (paused()) {
+          <path d="M7 4 20 12 7 20Z" />
+        } @else {
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        }
+      </svg>
+    </button>
+    <header class="portfolio-heading">
+      <span class="part-name" aria-hidden="true">
+        07 / {{ 'hardware.contact' | transloco }}
+      </span>
       <h2 id="contact-title" class="section-heading">
         {{ 'contact.title' | transloco }}
       </h2>
-      <svg
-        class="section-illustration section-illustration--dark"
-        viewBox="0 0 360 232"
-        width="360"
-        height="232"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <use href="/illustrations/portfolio-sections.svg#contact"></use>
-      </svg>
-    </div>
-    <div class="bg-emerald p-5 sm:p-8">
+    </header>
+    <div class="portfolio-content portfolio-content--compact">
       <p class="max-w-prose text-lg leading-relaxed text-emerald-soft">
         {{ 'contact.description' | transloco }}
       </p>

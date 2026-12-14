@@ -5,12 +5,14 @@ import {
   afterNextRender,
   effect,
   inject,
+  signal,
 } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
 import { LanguageService } from './core/i18n/language.service';
 import { SeoService } from './core/seo/seo.service';
 import { NavbarComponent } from './layout/navbar/navbar';
 import { FooterComponent } from './layout/footer/footer';
+import { PortfolioSceneComponent } from './layout/portfolio-scene/portfolio-scene';
 import { HeroComponent } from './sections/hero/hero';
 import { AboutComponent } from './sections/about/about';
 import { Ai } from './sections/ai/ai';
@@ -34,10 +36,12 @@ import { Projects } from './sections/projects/projects';
     Projects,
     ContactComponent,
     FooterComponent,
+    PortfolioSceneComponent,
   ],
   templateUrl: './app.html',
 })
 export class App {
+  protected readonly activeSection = signal('top');
   protected readonly languageService = inject(LanguageService);
   private readonly seo = inject(SeoService);
   private readonly document = inject(DOCUMENT);
@@ -73,9 +77,16 @@ export class App {
     ]).then(() => {
       view.requestAnimationFrame(() => {
         if (!pending.signal.aborted && view.location.hash === hash) {
-          this.document
-            .getElementById(hash.slice(1))
-            ?.scrollIntoView({ behavior: 'instant' });
+          const target = this.document.getElementById(hash.slice(1));
+          // A project card can already be pinned during hydration. Center
+          // the stationary section while keeping the card as the URL target.
+          const projects =
+            target?.matches('article') && target.closest('#projects');
+          if (projects) {
+            projects.scrollIntoView({ behavior: 'instant', block: 'center' });
+          } else {
+            target?.scrollIntoView({ behavior: 'instant' });
+          }
         }
         pending.abort();
       });

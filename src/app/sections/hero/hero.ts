@@ -7,9 +7,10 @@ import { PROFILE } from '../../core/profile.data';
   selector: 'app-hero',
   imports: [TranslocoModule],
   templateUrl: './hero.html',
+  styleUrl: './hero.css',
 })
 export class HeroComponent {
   protected readonly languageService = inject(LanguageService);
-  readonly givenName = PROFILE.name.split(' ', 1)[0];
-  readonly familyName = PROFILE.name.slice(this.givenName.length + 1);
+  protected readonly givenName = PROFILE.name.split(' ', 1)[0];
+  protected readonly familyName = PROFILE.name.slice(this.givenName.length + 1);
 }

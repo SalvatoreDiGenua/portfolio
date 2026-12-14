@@ -1,33 +1,22 @@
 <section
   id="education"
-  class="section-space bg-emerald-soft"
+  class="portfolio-section scene-frame"
   aria-labelledby="education-title"
 >
-  <div class="section-container section-split items-start">
-    <div>
+  <div class="section-container portfolio-layout scene-sheet">
+    <header class="portfolio-heading">
+      <span class="part-name" aria-hidden="true">
+        06 / {{ 'hardware.education' | transloco }}
+      </span>
       <h2 id="education-title" class="section-heading">
         {{ 'education.title' | transloco }}
       </h2>
-      <svg
-        class="section-illustration"
-        viewBox="0 0 360 232"
-        width="360"
-        height="232"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <use href="/illustrations/portfolio-sections.svg#education"></use>
-      </svg>
-    </div>
-    <ul
-      class="grid gap-px border border-emerald-line bg-emerald-line sm:grid-cols-2"
-    >
+    </header>
+    <ul class="portfolio-content study-list">
       @for (item of education; track item.key; let first = $first) {
-        <li
-          class="group bg-emerald-soft p-5 first:bg-paper sm:p-7 sm:first:col-span-2"
-        >
+        <li class="group study-step">
           <p
-            class="flex items-center gap-2 text-sm font-bold tabular-nums text-emerald"
+            class="flex items-center gap-2 text-sm font-bold tabular-nums text-emerald-soft"
           >
             @if (first) {
               <svg
@@ -46,7 +35,7 @@
           >
             {{ item.key + '.title' | transloco }}
           </h3>
-          <p class="mt-2 text-muted">
+          <p class="mt-2 portfolio-muted">
             {{ item.key + '.institution' | transloco }}
           </p>
         </li>

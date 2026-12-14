@@ -1,0 +1,147 @@
+:host {
+  display: block;
+}
+#projects .scene-sheet {
+  max-inline-size: 84rem;
+  padding-block: 29svh 3rem;
+}
+#projects .scene-sheet::before {
+  inline-size: max(115%, 100vi);
+  inset-block-start: 9svh;
+  background: linear-gradient(
+    transparent,
+    var(--scene-ink) 19svh,
+    var(--scene-ink) 94%,
+    transparent
+  );
+  mask-image: none;
+}
+.project-list {
+  max-inline-size: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+article {
+  border-block-start: 1px solid var(--color-emerald-line);
+  padding-top: 1.2rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  align-self: start;
+  scroll-margin-block-start: clamp(
+    0px,
+    var(--project-top, 57svh) - 15svh,
+    42svh
+  );
+}
+.leaving article {
+  scroll-margin-block-start: clamp(0px, var(--project-top) + 8svh, 78svh);
+}
+article:target h3 {
+  color: var(--color-lime);
+}
+article:target {
+  border-color: var(--color-lime);
+}
+h3 {
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  line-height: 1.17;
+  letter-spacing: -0.025em;
+}
+h3 + p {
+  margin-top: 0.7rem;
+  min-block-size: 4.7em;
+  color: var(--portfolio-muted);
+  line-height: 1.55;
+}
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 44px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+summary {
+  color: var(--color-lime);
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+details {
+  font-size: 0.94rem;
+}
+details[open] {
+  padding-block-end: 1rem;
+}
+@media (max-width: 59.99rem) {
+  #projects .scene-sheet {
+    padding-block: 25svh 1.5rem;
+  }
+  #projects .scene-sheet::before {
+    inset-block-start: 6svh;
+  }
+  #projects .portfolio-heading {
+    padding-bottom: 1rem;
+  }
+  .project-list {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+    max-inline-size: 40rem;
+  }
+  article {
+    position: relative;
+    padding-top: 0.82rem;
+    display: block;
+  }
+  h3 {
+    font-size: 1.32rem;
+  }
+  h3 + p {
+    min-block-size: 0;
+    font-size: 0.94rem;
+    line-height: 1.4;
+    margin-top: 0.32rem;
+  }
+  .project-links {
+    font-size: 0.858rem;
+    gap: 0.9rem;
+    padding-inline-end: 5.7rem;
+  }
+  details {
+    margin-top: -44px;
+  }
+  summary {
+    width: fit-content;
+    margin-inline-start: auto;
+    font-size: 0.86rem;
+  }
+  .project-links a {
+    position: relative;
+  }
+  details[open] {
+    padding-bottom: 1rem;
+  }
+}
+@media (max-width: 40rem) and (max-height: 48rem) {
+  #projects .scene-sheet {
+    padding-block-start: 20svh;
+  }
+  #projects .scene-sheet::before {
+    inset-block-start: 1svh;
+  }
+}
+@media (max-width: 22.5rem) {
+  .project-links {
+    font-size: 0.8rem;
+    gap: 0.5rem;
+    padding-inline-end: 5rem;
+  }
+}

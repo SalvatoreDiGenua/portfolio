@@ -1,37 +1,26 @@
 <section
   id="experience"
-  class="section-space border-b border-line"
+  class="portfolio-section scene-frame"
   aria-labelledby="experience-title"
 >
-  <div class="section-container section-split items-start">
-    <div>
+  <div class="section-container portfolio-layout scene-sheet">
+    <header class="portfolio-heading">
+      <span class="part-name" aria-hidden="true">
+        04 / {{ 'hardware.experience' | transloco }}
+      </span>
       <h2 id="experience-title" class="section-heading">
         {{ 'experience.title' | transloco }}
       </h2>
-      <svg
-        class="section-illustration"
-        viewBox="0 0 360 232"
-        width="360"
-        height="232"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <use href="/illustrations/portfolio-sections.svg#experience"></use>
-      </svg>
-    </div>
+    </header>
 
-    <ol class="divide-y divide-line border-y border-l border-line">
+    <ol class="portfolio-content divide-y divide-emerald-line">
       @for (exp of experiences; track exp.key) {
-        <li
-          class="group relative grid gap-3 px-5 py-6 before:absolute before:-left-1.5 before:top-8 before:size-3 before:rounded-full before:border-2 before:border-paper before:bg-emerald first:bg-emerald first:text-emerald-foreground first:before:bg-lime sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] sm:gap-6 sm:px-7 sm:py-8 sm:before:top-10"
-        >
+        <li class="career-step">
           <div>
-            <p class="font-bold text-emerald group-first:text-lime">
+            <p class="font-bold text-emerald-soft">
               {{ exp.key + '.company' | transloco }}
             </p>
-            <p
-              class="mt-1 text-sm tabular-nums text-muted group-first:text-emerald-soft"
-            >
+            <p class="mt-1 text-sm tabular-nums portfolio-muted">
               {{ exp.key + '.period' | transloco }}
             </p>
           </div>
@@ -39,9 +28,7 @@
             <h3 class="text-2xl font-semibold leading-tight">
               {{ exp.key + '.role' | transloco }}
             </h3>
-            <p
-              class="mt-3 max-w-prose leading-relaxed text-muted group-first:text-emerald-soft"
-            >
+            <p class="mt-3 max-w-prose leading-relaxed portfolio-muted">
               {{ exp.key + '.description' | transloco }}
             </p>
             <ul

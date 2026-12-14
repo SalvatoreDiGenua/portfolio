@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-50 border-b border-line bg-paper">
+<header class="sticky top-0 z-50 scene-nav text-emerald-foreground">
   <nav
     class="site-nav section-container flex items-center justify-between gap-4"
     [attr.aria-label]="'nav.ariaMain' | transloco"
@@ -14,7 +14,13 @@
     <ul class="ml-auto hidden items-center gap-5 text-sm lg:flex xl:gap-8">
       @for (link of links; track link.href) {
         <li>
-          <a [href]="languageService.sectionHref(link.href)" class="nav-link">
+          <a
+            [href]="languageService.sectionHref(link.href)"
+            [attr.aria-current]="
+              '#' + activeSection() === link.href ? 'location' : null
+            "
+            class="nav-link"
+          >
             {{ link.key | transloco }}
           </a>
         </li>
@@ -29,7 +35,7 @@
         aria-describedby="language-switch-hint"
       >
         <span [class.font-bold]="languageService.language() === 'it'">IT</span>
-        <span class="px-1 text-muted">&ngsp;/&ngsp;</span>
+        <span class="px-1 text-emerald-soft">&ngsp;/&ngsp;</span>
         <span [class.font-bold]="languageService.language() === 'en'">EN</span>
       </a>
       <span id="language-switch-hint" class="sr-only">
@@ -38,7 +44,7 @@
       <button
         #menuButton
         type="button"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center border border-line lg:hidden"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center border border-emerald-line lg:hidden"
         (click)="toggleMenu()"
         (keydown.escape)="closeMenuWithFocus(menuButton)"
         aria-controls="site-menu"
@@ -65,7 +71,7 @@
     </div>
     <div
       id="site-menu"
-      class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto border-y border-line bg-paper lg:hidden"
+      class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto border-y border-emerald-line bg-ink lg:hidden"
       [hidden]="!isOpen()"
     >
       <ul class="section-container py-3">
@@ -73,6 +79,9 @@
           <li>
             <a
               [href]="languageService.sectionHref(link.href)"
+              [attr.aria-current]="
+                '#' + activeSection() === link.href ? 'location' : null
+              "
               class="nav-link w-full"
               (click)="closeMenu()"
               (keydown.escape)="closeMenuWithFocus(menuButton)"

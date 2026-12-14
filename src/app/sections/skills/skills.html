@@ -1,35 +1,28 @@
 <section
   id="skills"
-  class="section-space border-b border-line"
+  class="portfolio-section scene-frame"
   aria-labelledby="skills-title"
 >
-  <div class="section-container section-split">
-    <div>
+  <div class="section-container portfolio-layout scene-sheet">
+    <header class="portfolio-heading">
+      <span class="part-name" aria-hidden="true">
+        05 / {{ 'hardware.skills' | transloco }}
+      </span>
       <h2 id="skills-title" class="section-heading">
         {{ 'skills.title' | transloco }}
       </h2>
-      <svg
-        class="section-illustration"
-        viewBox="0 0 360 232"
-        width="360"
-        height="232"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <use href="/illustrations/portfolio-sections.svg#stack"></use>
-      </svg>
-    </div>
-    <dl class="divide-y divide-line border-y border-line">
+    </header>
+    <dl class="portfolio-content divide-y divide-emerald-line">
       @for (group of skillGroups; track group.key; let first = $first) {
         <div
-          class="grid gap-2 px-5 py-4 first:bg-emerald-soft sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6 sm:px-7"
+          class="grid gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6"
         >
           <dt
             class="flex items-start gap-2 font-display text-xl font-semibold leading-tight"
           >
             @if (first) {
               <svg
-                class="mt-0.5 size-5 shrink-0 text-emerald"
+                class="mt-0.5 size-5 shrink-0 text-emerald-soft"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
                 focusable="false"
@@ -41,16 +34,16 @@
           </dt>
           <dd>
             <ul
-              class="flex flex-wrap gap-x-4 gap-y-1 leading-relaxed text-muted"
+              class="flex flex-wrap gap-x-4 gap-y-1 leading-relaxed portfolio-muted"
             >
               @for (item of group.items; track item) {
                 <li>{{ group.key + '.items.' + item | transloco }}</li>
               }
             </ul>
-            @if (group.key === 'skills.groups.backend') {
+            @if (group.key === 'skills.groups.ai') {
               <a
-                [href]="'#' + upcoming.id"
-                class="text-link mt-3 inline-grid gap-0.5 bg-blue px-3 py-2 text-blue-ink"
+                [href]="languageService.sectionHref('#' + upcoming.id)"
+                class="text-link mt-3 inline-grid gap-0.5 text-emerald-soft py-2"
               >
                 <span>{{ upcoming.backend.join(', ') }}</span>
                 <span class="text-sm font-medium">

@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Salvatore Di Genua 👋</h1>
-  <h3>Senior Frontend Engineer · Angular Specialist · AI-Assisted Development</h3>
+  <h3>Senior Software Developer</h3>
 
   <p>
     <a href="https://salvatoredigenua.it/">Portfolio</a> ·
@@ -16,15 +16,9 @@
 
 ## 👨‍💻 About me
 
-I am a **Senior Frontend Engineer and Angular Specialist** focused on building maintainable, scalable web applications and exploring modern development workflows.
+I’m a **Senior Software Developer** based in Montella, Campania, Italy. I work on web applications, backend services and real-time integrations. I’ve also led a frontend team and mentored developers through code reviews.
 
-- 🔭 **Current role:** Senior IT Consultant - Frontend & Application Architecture at Orbyta Tech
-- ⚡ **Core expertise:** Angular, TypeScript, Signals, RxJS, NgRx and Standalone Components
-- 🧩 **Architecture:** Micro-Frontends, REST APIs, real-time applications and scalable frontend systems
-- 🤝 **Leadership:** Senior frontend development, technical mentoring, code review and team leadership
-- 🤖 **AI-assisted development:** Cursor, Antigravity, Copilot, Claude Code, OpenCode, custom skills and MCP servers
-- 🌱 **Education:** Master’s Degree in AI Engineering, currently in progress
-- 📍 **Location:** Montella, Campania, Italy
+My work spans TypeScript, Angular, Node.js, REST APIs and MySQL. I’m also studying AI Engineering.
 
 ## 🌐 Portfolio
 
@@ -36,7 +30,9 @@ My portfolio is a responsive Angular single-page application available in Italia
 
 ## 🚀 Projects
 
-A selection of projects I maintain or use to explore modern Angular development.
+### Agentic RAG Platform
+
+I’m comparing LangChain and LangGraph for the same document search workflow in Python. The assistant looks for relevant passages, checks the evidence and returns page references. The project is [in development](https://salvatoredigenua.it/#agentic-rag).
 
 ### Angular Boilerplate
 
@@ -121,7 +117,7 @@ The goal is to make development faster while keeping architecture, readability, 
 
 ## 📬 Get in touch
 
-If you would like to discuss an Angular project, frontend architecture, technical leadership or collaboration, feel free to reach out.
+I’m open to senior software development roles and project collaborations.
 
 <p>
   <a href="mailto:salvatoredigenua.developer@gmail.com"><img src="https://img.shields.io/badge/Email-salvatoredigenua.developer%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email Salvatore Di Genua" /></a>
@@ -129,5 +125,5 @@ If you would like to discuss an Angular project, frontend architecture, technica
 </p>
 
 <div align="center">
-  <sub>Built with Angular, TypeScript and a continuous focus on better developer workflows.</sub>
+  <sub>Built with Angular, Three.js and GSAP.</sub>
 </div>

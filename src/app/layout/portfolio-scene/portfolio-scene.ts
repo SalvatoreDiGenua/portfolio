@@ -1,7 +1,7 @@
 import {
-  afterNextRender,
+  afterRenderEffect,
   Component,
-  DestroyRef,
+  type EffectCleanupRegisterFn,
   ElementRef,
   inject,
   NgZone,
@@ -38,7 +38,6 @@ import type { createComputerWorld, SceneStop } from './computer-world';
 })
 export class PortfolioSceneComponent {
   readonly activeSectionChange = output<string>();
-  private readonly destroyRef = inject(DestroyRef);
   private readonly zone = inject(NgZone);
   private readonly scene = viewChild.required<ElementRef<HTMLElement>>('scene');
   private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
@@ -54,12 +53,13 @@ export class PortfolioSceneComponent {
   }
 
   constructor() {
-    afterNextRender(() =>
-      this.zone.runOutsideAngular(() => this.connectScene()),
+    // Reconnect if Angular replaces the canvas during a live style update.
+    afterRenderEffect((onCleanup) =>
+      this.zone.runOutsideAngular(() => this.connectScene(onCleanup)),
     );
   }
 
-  private connectScene(): void {
+  private connectScene(onCleanup: EffectCleanupRegisterFn): void {
     const main = this.scene().nativeElement;
     const stage = this.stage().nativeElement;
     const canvas = this.canvas().nativeElement;
@@ -167,13 +167,10 @@ export class PortfolioSceneComponent {
     };
     this.refresh = scheduleDraw;
     const resize = () => {
-      if (world && canvas.clientWidth && canvas.clientHeight) {
-        chapters?.resize(canvas.clientHeight);
-        world.resize(
-          canvas.clientWidth,
-          canvas.clientHeight,
-          viewport.devicePixelRatio || 1,
-        );
+      const { clientWidth, clientHeight } = canvas;
+      if (world && clientWidth && clientHeight) {
+        chapters?.resize(clientHeight);
+        world.resize(clientWidth, clientHeight, viewport.devicePixelRatio || 1);
       }
       scheduleDraw();
     };
@@ -264,7 +261,7 @@ export class PortfolioSceneComponent {
       { signal },
     );
 
-    this.destroyRef.onDestroy(() => {
+    onCleanup(() => {
       this.refresh = undefined;
       lifetime.abort();
       observer.disconnect();

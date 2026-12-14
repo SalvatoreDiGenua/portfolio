@@ -8,6 +8,7 @@ import {
   type ShaderMaterial,
   Shape,
   TorusGeometry,
+  Uint8BufferAttribute,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -19,7 +20,36 @@ export const ink = 0x101217,
   nickel = 0xd4d8d6,
   gold = 0xd69c46,
   pcb = 0x162b2a,
+  lid = 0xadb0b0,
+  substrate = 0x1d5545,
+  socketPin = 0xc59655,
+  capacitor = 0xbfc4c6,
   mint = 0x64ffce;
+
+// Pack the finish into the fourth byte of each vertex colour. All surfaces
+// of a moving part still share one draw call, including the metal inlays.
+export const finishes = {
+  ALUMINIUM: 1,
+  RESIN: 2,
+  BRASS: 3,
+  CAPACITOR: 4,
+  TRIM: 5,
+  BEARING: 6,
+  BLADE: 7,
+  VENT: 8,
+};
+const finishByColour = new Map([
+  [lid, finishes.ALUMINIUM],
+  [substrate, finishes.RESIN],
+  [socketPin, finishes.BRASS],
+  [gold, finishes.BRASS],
+  [0xc0a56f, finishes.BRASS],
+  [capacitor, finishes.CAPACITOR],
+  [mint, finishes.TRIM],
+  [0x555557, finishes.BEARING],
+  [0x27282b, finishes.BLADE],
+  [0x191b1d, finishes.VENT],
+]);
 
 // Bake fixed details into one indexed mesh per independently moving part.
 const unitBox = new BoxGeometry();
@@ -41,6 +71,7 @@ export class Part {
   ) {
     const position = geometry.getAttribute('position'),
       normal = geometry.getAttribute('normal');
+    const finish = finishByColour.get(colour) ?? 0;
     const start = this.points.length / 3,
       c = Math.cos(angle),
       s = Math.sin(angle);
@@ -56,9 +87,10 @@ export class Part {
         normal.getZ(i),
       );
       this.colours.push(
-        (colour >> 16) / 255,
-        ((colour >> 8) & 255) / 255,
-        (colour & 255) / 255,
+        colour >> 16,
+        (colour >> 8) & 255,
+        colour & 255,
+        finish,
       );
     }
     const index = geometry.index;
@@ -157,7 +189,7 @@ export class Part {
     const geo = new BufferGeometry();
     geo.setAttribute('position', new Float32BufferAttribute(this.points, 3));
     geo.setAttribute('normal', new Float32BufferAttribute(this.normals, 3));
-    geo.setAttribute('tint', new Float32BufferAttribute(this.colours, 3));
+    geo.setAttribute('tint', new Uint8BufferAttribute(this.colours, 4, true));
     geo.setIndex(this.indices);
     return new Mesh(geo, material);
   }

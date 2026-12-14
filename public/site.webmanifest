@@ -1,11 +1,11 @@
 {
   "name": "Salvatore Di Genua | Portfolio",
   "short_name": "SDG Portfolio",
-  "description": "Portfolio of Salvatore Di Genua, Senior Frontend Engineer. Angular, full-stack development and AI systems.",
+  "description": "Salvatore Di Genua, Senior Software Developer. Web applications, backend services, APIs and real-time systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f2f7f5",
-  "theme_color": "#f2f7f5",
+  "background_color": "#090c10",
+  "theme_color": "#090c10",
   "icons": [
     {
       "src": "/favicon.svg",

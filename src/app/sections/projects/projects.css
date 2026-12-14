@@ -130,6 +130,14 @@ details[open] {
     padding-bottom: 1rem;
   }
 }
+@media (max-width: 40rem) and (max-height: 48rem) {
+  #projects .scene-sheet {
+    padding-block-start: 20svh;
+  }
+  #projects .scene-sheet::before {
+    inset-block-start: 1svh;
+  }
+}
 @media (max-width: 22.5rem) {
   .project-links {
     font-size: 0.8rem;

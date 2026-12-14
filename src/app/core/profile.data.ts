@@ -33,7 +33,7 @@ export interface ProjectItem {
 
 export const PROFILE: Profile = {
   name: 'Salvatore Di Genua',
-  location: 'Montella, Campania, Italia',
+  location: 'about.location',
   email: 'salvatoredigenua.developer@gmail.com',
   linkedin: 'https://www.linkedin.com/in/salvatore-di-genua-b664b716a',
   github: 'https://github.com/SalvatoreDiGenua',
@@ -43,7 +43,7 @@ export const PROFILE: Profile = {
 export const EXPERIENCES: ExperienceItem[] = [
   {
     key: 'experience.items.orbyta',
-    tags: ['Angular', 'Signals', 'RxJS', 'NgRx', 'PrimeNG', 'Tailwind'],
+    tags: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'STOMP'],
   },
   {
     key: 'experience.items.scai',
@@ -63,6 +63,14 @@ export const EDUCATION: EducationItem[] = [
 
 export const SKILLS: SkillGroup[] = [
   {
+    key: 'skills.groups.backend',
+    items: ['node', 'express', 'rest', 'mysql', 'socket', 'stomp'],
+  },
+  {
+    key: 'skills.groups.ai',
+    items: ['rag', 'mcp'],
+  },
+  {
     key: 'skills.groups.frontend',
     items: [
       'angular',
@@ -72,6 +80,7 @@ export const SKILLS: SkillGroup[] = [
       'changeDetection',
       'rxjs',
       'state',
+      'microfrontend',
       'react',
     ],
   },
@@ -94,12 +103,8 @@ export const SKILLS: SkillGroup[] = [
     items: ['cypress', 'karma', 'review', 'refactoring'],
   },
   {
-    key: 'skills.groups.backend',
-    items: ['rest', 'node', 'express', 'socket', 'mysql'],
-  },
-  {
     key: 'skills.groups.methods',
-    items: ['scrum', 'microfrontend', 'leadership', 'mentoring'],
+    items: ['scrum', 'leadership', 'mentoring'],
   },
 ];
 

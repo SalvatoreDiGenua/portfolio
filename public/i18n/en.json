@@ -6,7 +6,7 @@
     "projects": "Projects",
     "education": "Education",
     "contact": "Contact",
-    "contactMe": "Contact me",
+    "contactMe": "Email me",
     "skipToContent": "Skip to main content",
     "ariaMain": "Main navigation",
     "ariaHome": "SDG, Salvatore Di Genua. Back to top",
@@ -27,39 +27,41 @@
     "start": "Start fans"
   },
   "hero": {
-    "description": "I design Angular applications, integrate APIs and build agents that work with verifiable sources.",
+    "description": "I design web applications and backend services. I build APIs that let systems share data and send real-time updates.",
     "projectsCta": "View projects",
-    "roleTag": "Full-stack development and AI systems"
+    "roleTag": "Senior Software Developer"
   },
   "about": {
     "title": "About me",
-    "years": "Years of experience",
-    "projects": "Companies / key projects",
-    "technologies": "Core technologies",
+    "technologies": "Technologies",
     "ariaLinkedIn": "Salvatore Di Genua's LinkedIn profile (opens in a new tab)",
     "profile": {
-      "summary": "I’ve been building web applications since 2019. My work covers frontend architecture with Angular and TypeScript, REST API integration and real-time features. I’ve led a frontend team and worked on technical mentoring, code review and testing."
+      "summary": "I’ve been building software since 2019. I’ve led a team of developers, introduced automated testing and mentored colleagues through code reviews. I’m also interested in computer hardware and artificial intelligence."
     },
-    "ariaGitHub": "Salvatore Di Genua’s GitHub profile (opens in a new tab)"
+    "ariaGitHub": "Salvatore Di Genua’s GitHub profile (opens in a new tab)",
+    "location": "Montella, Campania, Italy",
+    "since": "First developer role",
+    "companies": "Companies"
   },
   "skills": {
-    "title": "Technology stack",
+    "title": "Technical skills",
     "groups": {
       "frontend": {
-        "title": "Frontend & Framework",
+        "title": "Frontend",
         "items": {
           "angular": "Angular",
           "typescript": "TypeScript",
           "signals": "Signals",
-          "standalone": "Standalone Components",
-          "changeDetection": "Change Detection",
+          "standalone": "Standalone components",
+          "changeDetection": "Change detection",
           "rxjs": "RxJS",
           "state": "NgRx / Redux",
-          "react": "React"
+          "react": "React",
+          "microfrontend": "Micro frontend"
         }
       },
       "ui": {
-        "title": "UI & Libraries",
+        "title": "UI libraries and styling",
         "items": {
           "html": "HTML5",
           "css": "CSS3",
@@ -73,145 +75,152 @@
         }
       },
       "testing": {
-        "title": "Testing & Quality",
+        "title": "Testing and quality",
         "items": {
           "cypress": "Cypress E2E",
           "karma": "Karma / Jasmine",
-          "review": "Code Review",
+          "review": "Code review",
           "refactoring": "Refactoring"
         }
       },
       "backend": {
-        "title": "Backend",
+        "title": "Backend and data",
         "items": {
-          "rest": "REST API",
+          "rest": "REST APIs",
           "node": "Node.js",
           "express": "Express.js",
           "socket": "Socket.IO",
-          "mysql": "MySQL"
+          "mysql": "MySQL",
+          "stomp": "STOMP"
         }
       },
       "methods": {
-        "title": "Methodologies",
+        "title": "Team practices",
         "items": {
           "scrum": "Scrum / Agile",
           "cicd": "CI/CD",
-          "microfrontend": "Micro-Frontend",
-          "leadership": "Team Leadership",
-          "mentoring": "Technical Mentoring"
+          "leadership": "Team leadership",
+          "mentoring": "Technical mentoring"
+        }
+      },
+      "ai": {
+        "title": "AI and document search",
+        "items": {
+          "rag": "Retrieval-augmented generation (RAG)",
+          "mcp": "Model Context Protocol (MCP)"
         }
       }
     }
   },
   "experience": {
-    "title": "Professional journey",
+    "title": "Work experience",
     "items": {
       "orbyta": {
         "role": "Senior IT Consultant - Frontend & Application Architecture",
         "company": "Orbyta Tech",
-        "period": "2025 - Present",
-        "description": "Frontend consulting for modern web applications. I work with Angular, Signals, RxJS, NgRx, PrimeNG, Tailwind and Bootstrap, define architecture with the client, and manage priorities and delivery. I integrate Java backends and real-time features through STOMP. I also use Cursor, OpenCode, MCP servers and custom skills for code writing, review and refactoring."
+        "period": "2025 to present",
+        "description": "I work with clients to define application architecture and set release priorities. I design web interfaces and integrate them with backend services to keep data up to date in real time."
       },
       "scai": {
         "role": "Senior Frontend Developer & Team Lead",
         "company": "SCAI Tecno",
-        "period": "2023 - 2025",
-        "description": "Led the frontend team developing a debt recovery management application with a Micro-Frontend architecture. I worked with Angular, RxJS, PrimeNG and Bootstrap and added Cypress end-to-end tests for key flows, reducing regression risk during releases. I also handled technical mentoring, code review and alignment with business goals in an Agile environment."
+        "period": "2023–2025",
+        "description": "I led the frontend team for a debt collection application built with Angular micro frontends. I added end-to-end tests in Cypress for the main workflows and mentored developers through code reviews."
       },
       "acca": {
         "role": "Full Stack Developer",
         "company": "ACCA Software S.p.A.",
-        "period": "2019 - 2023",
-        "description": "Developed the Angular and RxJS frontend of usBIM.com, a Kanban application for workflow management, using Angular Material and DevExpress. Integrated REST APIs with Node.js and Express.js, built real-time features with Socket.IO, and worked with MySQL for persistence in an Agile environment."
+        "period": "2019–2023",
+        "description": "I built a Kanban board for usBIM.com with Angular, RxJS, Angular Material and DevExpress. I integrated REST APIs using Node.js and Express, worked with MySQL for data storage and used Socket.IO to update the board in real time."
       }
     }
   },
   "projects": {
-    "title": "Selected projects",
+    "title": "Software projects",
     "angular": {
-      "description": "A reusable Angular starter with Signals, SSR, hydration, deferred loading, Signal Forms, translations, SEO and tests already configured.",
+      "description": "This starter uses Angular Signals and Signal Forms. The server renders the initial HTML and the browser reuses it during hydration. Lazy loading, Tailwind CSS and SEO metadata are already configured.",
       "stack": "Inside the starter",
-      "summary": "An Angular starter with server-side rendering, tests and translations."
+      "summary": "An Angular starter with server-side rendering, translations and tests."
     },
     "requestLock": {
-      "description": "An Angular library that coordinates UI state when several HTTP requests belong to the same flow. It uses Signals, HttpContext and a functional interceptor.",
-      "summary": "Keeps Angular controls locked while parallel HTTP requests are in progress."
+      "description": "When a button triggers two HTTP requests, the first response should not re-enable it. I use HttpContext to give both requests the same identifier. A functional interceptor and Angular Signals track the requests still in progress.",
+      "summary": "Keeps Angular controls disabled until all linked HTTP requests finish."
     },
     "viewProject": "Repository",
-    "liveDemo": "Live demo",
+    "liveDemo": "Open demo",
     "documentation": "Documentation",
-    "viewRepoAria": "View {{name}} GitHub repository (opens in a new tab)",
+    "viewRepoAria": "GitHub repository for {{name}} (opens in a new tab)",
     "viewLiveAria": "{{label}} for {{name}} (opens in a new tab)",
     "flow": {
-      "caption": "Two requests, one flow",
+      "caption": "One button, two requests",
       "bothStarted": "Requests A and B start",
       "firstSettled": "A settles while B is still running",
       "secondSettled": "B settles too",
-      "locked": "UI locked",
-      "unlocked": "UI unlocked",
-      "detail": "The requests and UI controls share the same identifier."
+      "locked": "Button disabled",
+      "unlocked": "Button enabled",
+      "detail": "The button and both requests share the same requestId."
     },
     "upcoming": {
       "heading": "Coming soon",
       "status": "In development",
-      "description": "I’m building a chat interface for PDF collections. The agent finds relevant passages, checks whether they support the answer and cites the original pages.",
-      "summary": "A chat that answers questions about PDFs and cites the original pages."
+      "description": "I’m building an assistant that searches a collection of PDFs for passages relevant to a question. Before citing a page, the agent checks whether the passage supports the answer.",
+      "summary": "A Python chat app that answers questions about PDFs and cites the source pages."
     },
     "preview": {
       "requestA": "Request A",
       "requestB": "Request B",
-      "retrieve": "Retrieve relevant passages",
-      "verify": "Check whether the sources support the answer",
+      "retrieve": "Find relevant passages",
+      "verify": "Check the answer against the sources",
       "cite": "Cite the original pages"
     },
     "details": "Details"
   },
   "education": {
-    "title": "Education background",
+    "title": "Education",
     "items": {
       "master": {
-        "title": "Master's Degree in AI Engineering",
+        "title": "AI Engineering master’s program",
         "institution": "eCampus Digital School",
-        "period": "2025 - ongoing"
+        "period": "2025 to present"
       },
       "degree": {
-        "title": "Bachelor's Degree in Computer and Automation Engineering",
+        "title": "Bachelor’s degree in Computer and Automation Engineering",
         "institution": "eCampus Online University",
-        "period": "2022 - 2024"
+        "period": "2022–2024"
       },
       "diploma": {
-        "title": "IT Specialist Diploma",
+        "title": "IT specialist diploma",
         "institution": "IISS Rinaldo D'Aquino, Montella",
-        "period": "2014 - 2019"
+        "period": "2014–2019"
       }
     }
   },
   "contact": {
     "title": "Contact",
-    "description": "I’m available for senior roles and collaborations on full-stack applications, Angular architecture and AI systems.",
-    "ariaMail": "Contact me by email",
+    "description": "I’m open to senior software development roles and project collaborations. You can reach me by email or on LinkedIn.",
+    "ariaMail": "Email me",
     "ariaLinkedIn": "Connect with Salvatore Di Genua on LinkedIn (opens in a new tab)"
   },
   "footer": {
     "rights": "All rights reserved.",
-    "built": "Built with Angular & Tailwind CSS",
+    "built": "Built with Angular. 3D animation with Three.js and GSAP.",
     "sourceCode": "Source code",
     "linkedin": "LinkedIn",
     "ariaSourceCode": "Source code for the portfolio on GitHub (opens in a new tab)",
     "ariaLinkedIn": "Salvatore Di Genua's LinkedIn profile (opens in a new tab)"
   },
   "ai": {
-    "title": "AI systems and tools",
-    "intro": "I work with AI both in the applications I build and in my development workflow.",
+    "title": "How I use AI",
+    "intro": "I use coding assistants in my day-to-day work. In Python, I’m developing a system that finds and checks sources in documents.",
     "systems": {
-      "title": "Agents and document retrieval",
-      "description": "In Agentic RAG Platform, I compare two ways to orchestrate the same Python workflow, using LangChain and LangGraph. Citations let readers trace an answer back to the PDF page."
+      "title": "Searching PDFs with RAG",
+      "description": "Retrieval-augmented generation (RAG) uses passages retrieved from documents to generate an answer. In Agentic RAG Platform, I compare two Python implementations of the same workflow, one with LangChain and one with LangGraph. Both let readers trace each citation to the original page."
     },
     "workflow": {
       "title": "AI-assisted development",
       "assistants": "Assistants and editors",
       "integrations": "Integrations",
-      "description": "I use AI tools to explore repositories, prepare refactors and write tests. I review and test the changes before integrating them.",
+      "description": "Before a refactor, I use coding assistants to trace dependencies and draft tests. I review each change and run the tests before merging it.",
       "tools": {
         "cursor": "Cursor",
         "antigravity": "Antigravity",
@@ -219,8 +228,8 @@
         "claude": "Claude Code",
         "codex": "Codex",
         "opencode": "OpenCode",
-        "skills": "Custom Skills",
-        "mcp": "MCP Servers"
+        "skills": "Custom skills",
+        "mcp": "MCP servers"
       }
     }
   }

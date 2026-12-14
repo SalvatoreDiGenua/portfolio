@@ -4,6 +4,7 @@ import {
   ExtrudeGeometry,
   Group,
   Mesh,
+  PlaneGeometry,
   type ShaderMaterial,
   Shape,
   TubeGeometry,
@@ -19,21 +20,43 @@ import {
   gold,
   pcb,
   mint,
+  capacitor,
+  lid,
+  socketPin,
+  substrate,
 } from './parts';
 import { buildChassis } from './chassis';
 
 function motherboard() {
   const p = new Part();
   p.box(0x12201f, 0, 0, -0.12, 8.4, 9.4, 0.24, 0.1);
-  // Signal traces and vias, including the short diagonal fan-outs at the socket.
+  // The traces sit flush with the solder mask. Route the bundles out of
+  // the socket at 45 degrees using a single shared, two-triangle strip.
+  const strip = new PlaneGeometry();
+  function trace(x: number, top: number, bottom: number, colour: number) {
+    p.add(strip, colour, x, (top + bottom) / 2, 0.005, 0, 0.012, top - bottom);
+  }
   for (let i = 0; i < 78; i++) {
     const x = -3.98 + i * 0.102;
-    const y = 1.5 + Math.cos(i * 0.35) * 0.6;
-    const trace = i % 14 === 0 ? 0x478e79 : 0x26433e;
-    p.box(trace, x, (4.56 + y) / 2, 0.003, 0.018, 4.56 - y, 0.006);
-    p.box(trace, x + 0.24, y - 0.24, 0.003, 0.018, 0.69, 0.006, 0, Math.PI / 4);
-    if (x < 3.65)
-      p.box(trace, x + 0.48, (y - 4.9) / 2, 0.003, 0.018, y + 3.94, 0.006);
+    const colour = i % 7 === 0 ? 0x478e79 : 0x26433e;
+    if (x > -1.93 && x < 0.69) {
+      const direction = x < -0.67 ? -1 : 1;
+      const y = 0.35 - Math.abs(x + 0.67) * 0.21;
+      trace(x, 4.56, y, colour);
+      p.add(
+        strip,
+        colour,
+        x + direction * 0.17,
+        y - 0.17,
+        0.005,
+        (direction * Math.PI) / 4,
+        0.012,
+        0.49,
+      );
+      trace(x + direction * 0.34, y - 0.34, -4.43, colour);
+    } else if (x < -2.27 || x > 1.03) {
+      trace(x, 4.56, -4.43, colour);
+    }
     p.disc(gold, x, 4.55, 0.006, 0.034, 0.01, 6);
   }
   for (let i = 0; i < 8; i++) {
@@ -93,7 +116,7 @@ function motherboard() {
     p.box(i % 4 === 0 ? gold : carbon, x, 3.55, 0.452, 0.13, 0.021, 0.01);
   }
   for (let i = 0; i < 12; i++)
-    p.box(edge, -3.96 + 0.088 * i, 1.94, 0.99, 0.046, 4.18, 0.18);
+    p.box(steel, -3.96 + 0.088 * i, 1.94, 0.99, 0.044, 4.18, 0.18);
   p.plate(0x414347, -3.45, 2, 1.065, 1.12, 3.54, 0.26, 0.087);
   p.plate(0x242729, -3.45, 2, 1.164, 1.04, 3.44, 0.24, 0.086);
   for (let i = 0; i < 5; i++)
@@ -109,26 +132,21 @@ function motherboard() {
   p.box(mint, -3.73, 1.63, 1.275, 0.041, 1.96, 0.01);
   for (let i = 0; i < 9; i++) {
     p.disc(carbon, -2.36, 0.62 + i * 0.32, 0.23, 0.139, 0.46);
-    p.disc(nickel, -2.36, 0.62 + i * 0.32, 0.466, 0.12, 0.02);
+    p.disc(capacitor, -2.36, 0.62 + i * 0.32, 0.466, 0.121, 0.02, 24);
   }
   // LGA socket and retaining frame.
   p.box(ink, -0.67, 1.92, 0.17, 2.75, 2.66, 0.33, 0.13);
   p.box(steel, -0.67, 1.92, 0.37, 2.53, 2.51, 0.17, 0.1);
   p.box(ink, -0.67, 1.92, 0.47, 2.28, 2.27, 0.09, 0.04);
-  for (let x = 0; x < 22; x++)
-    for (let y = 0; y < 22; y++) {
-      if (x > 6 && x < 15 && y > 6 && y < 15) continue;
-      p.box(
-        0xc59655,
-        -1.62 + x * 0.09,
-        0.97 + y * 0.09,
-        0.521,
-        0.028,
-        0.064,
-        0.046,
-        0,
-        -0.33,
-      );
+  const pin = new CylinderGeometry(0.009, 0.027, 0.051, 4, 1, true)
+    .rotateX(1.06)
+    .rotateZ(-0.41)
+    .toNonIndexed();
+  pin.computeVertexNormals();
+  for (let x = 0; x < 24; x++)
+    for (let y = 0; y < 24; y++) {
+      if (x >= 8 && x < 16 && y >= 8 && y < 16) continue;
+      p.add(pin, socketPin, -1.613 + x * 0.082, 0.977 + y * 0.082, 0.53);
     }
   // Steel load plate, hinge, locking arm and lever.
   for (const side of [-1, 1]) {
@@ -168,6 +186,7 @@ function motherboard() {
       p.box(steel, x, y, 0.37, 0.31, 0.25, 0.4, 0.03);
   }
   p.box(ink, 3.73, 2.21, 0.34, 0.62, 3.26, 0.68, 0.04);
+  p.box(mint, 3.42, 2.21, 0.655, 0.028, 1.84, 0.025);
   for (let i = 0; i < 12; i++)
     for (const x of [3.6, 3.86])
       p.box(edge, x, 0.78 + 0.26 * i, 0.69, 0.155, 0.16, 0.03);
@@ -193,10 +212,10 @@ function motherboard() {
 function processor() {
   const p = new Part();
   p.box(gold, 0, 0, 0.03, 2, 2, 0.06, 0.02);
-  p.box(0x1d5545, 0, 0, 0.11, 2.1, 2.1, 0.105, 0.05);
+  p.box(substrate, 0, 0, 0.11, 2.1, 2.1, 0.105, 0.035);
   p.box(edge, 0, 0, 0.17, 1.84, 1.84, 0.12, 0.05);
   p.box(0x626568, 0, 0, 0.225, 1.78, 1.78, 0.086, 0.04);
-  p.box(0xadb0b0, 0, 0, 0.285, 1.74, 1.74, 0.139, 0.071);
+  p.box(lid, 0, 0, 0.285, 1.74, 1.74, 0.139, 0.047);
   p.box(0xe4c580, -0.933, -0.935, 0.172, 0.07, 0.07, 0.012, 0, 0.785);
   for (let i = 0; i < 24; i++) {
     for (const side of [-1, 1])

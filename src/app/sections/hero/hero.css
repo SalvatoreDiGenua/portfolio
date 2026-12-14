@@ -21,7 +21,7 @@
   content: '';
   position: absolute;
   z-index: -1;
-  inset: -60% -30% -60% -80%;
+  inset: -60% -6% -60% -80%;
   background: radial-gradient(
     ellipse closest-side,
     var(--scene-ink),
@@ -39,6 +39,9 @@
 }
 
 .hero-role {
+  display: block;
+  letter-spacing: normal;
+  text-wrap: balance;
   margin-block-start: 1.5rem;
   color: var(--color-lime);
   font: 600 clamp(1.05rem, 2vw, 1.375rem) / 1.25 var(--font-display);
@@ -60,7 +63,7 @@
   margin-block-start: 1.5rem;
 }
 
-@media (max-width: 55.99rem) {
+@media (orientation: portrait) {
   .hero-copy::before {
     inset: -28% -30% -23%;
     background: linear-gradient(
@@ -73,5 +76,34 @@
   .hero-intro {
     padding-block-start: 40svh;
     align-items: end;
+  }
+}
+
+@media (orientation: landscape) {
+  .hero-description {
+    max-inline-size: min(34ch, 37vw);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 33rem) {
+  .hero-intro {
+    min-block-size: var(--portfolio-viewport);
+    padding-block: 1rem;
+  }
+  .hero-copy {
+    max-inline-size: 40vw;
+  }
+  .hero-name {
+    font-size: clamp(2rem, 10svh, 3rem);
+  }
+  .hero-role,
+  .hero-description,
+  .hero-actions {
+    margin-block-start: 0.625rem;
+  }
+  .hero-description {
+    max-inline-size: 42ch;
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
 }

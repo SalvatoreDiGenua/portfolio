@@ -12,7 +12,7 @@ import { createStudio } from './studio';
 // Target, distance, horizontal and vertical viewing angle and roll.
 // Framing shifts vertically to leave space for the text as the part seats.
 const shots = {
-  top: [-0.67, 1.92, 1.28, 8.9, -0.55, -0.79, -0.12],
+  top: [-0.67, 1.92, 1.28, 8.75, -0.49, -0.77, -0.12],
   about: [-0.67, 1.92, 0.68, 6.9, 0.37, 0.48, -0.14],
   projects: [-0.47, -0.66, 0.47, 8.5, -0.35, 0.49, 0.11],
   ai: [-0.17, -2.24, 2.95, 10.1, 0.48, 0.35, -0.1],
@@ -36,6 +36,7 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
   const studio = createStudio(renderer, scene);
   const material = studio.material;
   const pc = buildComputer(material, studio.glass);
+  pc.cpu.add(studio.rim);
   scene.add(pc.root);
 
   // Each component has a permanent landing transform. The flight is derived
@@ -122,8 +123,12 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
     assembled = ready;
   }
   const target = new Vector3();
+  // Match the hero's stacked layout, including tablets and rotated phones.
+  const portrait = window.matchMedia('(orientation: portrait)');
+  let stacked = portrait.matches;
   return {
     resize(width: number, height: number, pixelRatio: number) {
+      stacked = portrait.matches;
       camera.aspect = width / height;
       const budget = camera.aspect < 0.86 ? 590000 : 1250000;
       const ratio = Math.min(pixelRatio, Math.sqrt(budget / (width * height)));
@@ -152,6 +157,7 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
       const t = smooth(progress, 0, to === 'contact' ? 0.79 : 1);
       const clock = stops.indexOf(from) + (from === to ? 0 : progress);
       const hero = 1 - smooth(clock, 0, 0.8);
+      studio.setIntro(1 - smooth(clock, 0.24, 1));
       const final = from === 'contact' ? 1 : to === 'contact' ? t : 0;
       const narrow = 1 - smooth(camera.aspect, 0.7, 1.33);
       for (const move of assemble) move(clock);
@@ -182,7 +188,10 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
       const fitCase = Math.max(13.45 / room + 6.36, 16.8 / camera.aspect);
       const distance =
         (mix(a[3], b[3], t) + arc * 3) *
-          Math.max(1, mix(0.8, 0, final) / camera.aspect) +
+          Math.max(
+            1 + (stacked ? 0.48 * hero : 0),
+            mix(0.8, 0, final) / camera.aspect,
+          ) +
         final * (fitCase - shots.contact[3]);
       camera.position
         .setFromSphericalCoords(distance, Math.PI / 2 - pitch, yaw)
@@ -190,7 +199,7 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
       camera.lookAt(target);
       camera.rotateZ(mix(a[6], b[6], t));
       camera.updateProjectionMatrix();
-      camera.projectionMatrix.elements[8] = -0.38 * hero * (1 - narrow);
+      camera.projectionMatrix.elements[8] = stacked ? 0 : -0.38 * hero;
       // On phones the project index uses more of the frame. Keep the SSD
       // visible above its heading through both camera transitions.
       const drive =
@@ -201,7 +210,7 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
         final,
       );
       camera.projectionMatrix.elements[9] =
-        -mix(focus, 0.005 + 0.475 * narrow, hero) + 0.36 * arc;
+        -mix(focus, stacked ? 0.475 : 0.067, hero) + 0.36 * arc;
       if (!animation) renderer.render(scene, camera);
     },
     dispose() {

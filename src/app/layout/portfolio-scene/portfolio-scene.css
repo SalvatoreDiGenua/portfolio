@@ -21,8 +21,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse at 63% 31%,
-    #243538,
-    #0d141a 47%,
+    #142524,
+    #0a1115 47%,
     var(--portfolio-graphite) 77%
   );
 }
@@ -58,7 +58,11 @@
   content: '';
 }
 
-@media (max-width: 55.99rem) {
+@media (orientation: portrait) {
+  .portfolio-stage img {
+    object-position: 84% top;
+  }
+
   .portfolio-stage::after {
     background: var(--portfolio-mobile-scrim);
   }

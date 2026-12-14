@@ -4,30 +4,50 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#f2f7f5" />
+    <meta name="theme-color" content="#090c10" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Page not found | Salvatore Di Genua</title>
     <style>
       :root {
-        --paper: #f2f7f5;
-        --ink: #10241e;
-        --emerald: #064e3b;
-        --lime: #d9f99d;
+        --paper: #090c10;
+        --ink: #f5f4ed;
+        --emerald: #8dffd4;
       }
 
       body {
         margin: 0;
         color: var(--ink);
-        background: var(--paper);
+        background:
+          linear-gradient(
+            90deg,
+            #090c10 10%,
+            rgb(9 12 16 / 85%) 52%,
+            rgb(9 12 16 / 22%)
+          ),
+          url('/illustrations/assembly/top.jpg') center top / cover no-repeat
+            var(--paper);
+        min-height: 100svh;
         font:
           1rem/1.6 system-ui,
           sans-serif;
       }
 
       main {
-        max-width: 40rem;
+        max-width: 68rem;
         margin-inline: auto;
         padding: clamp(3rem, 12vh, 8rem) 1.25rem;
+      }
+
+      @media (max-width: 48rem) {
+        body {
+          background-image:
+            linear-gradient(
+              #090c10 10%,
+              rgb(9 12 16 / 85%) 48%,
+              rgb(9 12 16 / 35%)
+            ),
+            url('/illustrations/assembly/top-portrait.jpg');
+        }
       }
 
       h1 {
@@ -55,10 +75,17 @@
         margin-block-start: 1.75rem;
       }
 
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        box-sizing: border-box;
+      }
+
       .home {
         padding: 0.65rem 1rem;
-        background: var(--lime);
-        color: var(--ink);
+        background: var(--emerald);
+        color: var(--paper);
       }
     </style>
   </head>
@@ -66,12 +93,11 @@
     <main>
       <h1>Page not found</h1>
       <p>
-        The page may have moved. You can find the current projects on the
-        portfolio.
+        Browse Salvatore Di Genua’s software projects in English or Italian.
       </p>
       <div class="links">
-        <a class="home" href="/">Go to the portfolio</a>
-        <a href="/it/" lang="it" hreflang="it">Versione italiana</a>
+        <a class="home" href="/">English portfolio</a>
+        <a href="/it/" lang="it" hreflang="it">Portfolio in italiano</a>
       </div>
     </main>
   </body>

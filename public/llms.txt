@@ -1,19 +1,21 @@
 # Salvatore Di Genua
 
-> Senior Frontend Engineer specializing in Angular, with work across full-stack web applications and AI systems. Based in Montella, Campania, Italy.
+> Salvatore Di Genua is a Senior Software Developer based in Montella, Campania, Italy. He has worked on web applications, APIs and backend services since 2019. He has led a development team and mentored colleagues through code reviews.
 
 ## Portfolio
 
-- [English portfolio](https://salvatoredigenua.it/): professional experience, selected projects, AI systems and tools, technical stack, education and contact.
-- [Portfolio in italiano](https://salvatoredigenua.it/it/): versione italiana del portfolio.
+- [English portfolio](https://salvatoredigenua.it/)
+- [Portfolio in italiano](https://salvatoredigenua.it/it/)
+- [Work experience](https://salvatoredigenua.it/#experience) at Orbyta Tech, SCAI Tecno and ACCA Software
+- [Technical skills](https://salvatoredigenua.it/#skills) in web development, backend services, databases, AI and testing
 
-## Selected work
+## Software projects
 
-- [angular-boilerplate](https://github.com/SalvatoreDiGenua/angular-boilerplate): starter for Angular applications with Signals, server-side rendering, hydration and Tailwind CSS.
-- [ngx-request-lock](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs): Angular library that coordinates concurrent HTTP requests using Signals, HttpContext and functional interceptors.
-- Agentic RAG Platform (in development): document retrieval and source verification for PDFs using Python, LangChain and LangGraph. A preview is available in the portfolio.
+- [Agentic RAG Platform](https://salvatoredigenua.it/#agentic-rag) is a Python project in development. It compares document retrieval workflows using LangChain and LangGraph and cites the original PDF pages.
+- [ngx-request-lock](https://github.com/SalvatoreDiGenua/ngx-request-lock-docs) coordinates Angular controls across concurrent HTTP requests with a shared request ID.
+- [angular-boilerplate](https://github.com/SalvatoreDiGenua/angular-boilerplate) is a starter for Angular applications with server-side rendering, hydration, translations and tests.
 
-## Profiles
+## Profiles and contact
 
 - [GitHub](https://github.com/SalvatoreDiGenua)
 - [LinkedIn](https://www.linkedin.com/in/salvatore-di-genua-b664b716a)

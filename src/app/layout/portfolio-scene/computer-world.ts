@@ -123,6 +123,18 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
     assembled = ready;
   }
   const target = new Vector3();
+  // Contact points in each part's local coordinates. Project just the moving
+  // component so its callout follows the same flight, camera roll and parallax.
+  const contacts = {
+    about: [pc.cpu, -0.52, -0.48, 0.36],
+    projects: [pc.ssd, -1.55, 0, 0.22],
+    ai: [pc.gpu, 0.51, 0.84, 0.76],
+    experience: [pc.ram[1], 0, -0.85, 1.79],
+    skills: [pc.sink, 0, 0, 1.53],
+    education: [pc.psu, 1.6, 0.52, 3.14],
+    contact: [pc.frame, 0, -5.76, 5.08],
+  } as const;
+  const screenPoint = new Vector3();
   // Match the hero's stacked layout, including tablets and rotated phones.
   const portrait = window.matchMedia('(orientation: portrait)');
   let stacked = portrait.matches;
@@ -212,6 +224,11 @@ export function createComputerWorld(canvas: HTMLCanvasElement) {
       camera.projectionMatrix.elements[9] =
         -mix(focus, stacked ? 0.475 : 0.067, hero) + 0.36 * arc;
       if (!animation) renderer.render(scene, camera);
+      if (to === 'top' || from === to || progress === 0) return;
+      const [part, x, y, z] = contacts[to];
+      // The final fan loop can render later, after this frame's scroll update.
+      if (animation) camera.updateMatrixWorld();
+      return part.localToWorld(screenPoint.set(x, y, z)).project(camera);
     },
     dispose() {
       scene.traverse((object) => {

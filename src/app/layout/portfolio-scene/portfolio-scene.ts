@@ -31,6 +31,13 @@ import type { createComputerWorld, SceneStop } from './computer-world';
           />
         </picture>
       </div>
+      <svg class="assembly-link" aria-hidden="true" focusable="false">
+        <path pathLength="1" stroke-dasharray="1" />
+        <g>
+          <circle r="8" fill="#060a0e" fill-opacity=".72" stroke-opacity=".8" />
+          <circle r="3" fill="currentColor" />
+        </g>
+      </svg>
       <ng-content />
     </main>
   `,
@@ -145,12 +152,11 @@ export class PortfolioSceneComponent {
       const cameraProgress = index
         ? position
         : Math.max(0, (stageTop - anchors[0]) / (distance - 16));
-      chapters?.render(stageTop, height, index ? 1 : cameraProgress);
       stage.style.setProperty(
         '--scene-progress',
         String((index + readProgress) / last),
       );
-      world.render(
+      const anchor = world.render(
         stops[index].section,
         stops[next].section,
         cameraProgress,
@@ -160,6 +166,7 @@ export class PortfolioSceneComponent {
         this.fansPaused,
         displayHeight / height,
       );
+      chapters?.render(index, cameraProgress, anchors[next] - stageTop, anchor);
     };
 
     const scheduleDraw = () => {
@@ -169,7 +176,7 @@ export class PortfolioSceneComponent {
     const resize = () => {
       const { clientWidth, clientHeight } = canvas;
       if (world && clientWidth && clientHeight) {
-        chapters?.resize(clientHeight);
+        chapters?.resize(clientWidth, clientHeight);
         world.resize(clientWidth, clientHeight, viewport.devicePixelRatio || 1);
       }
       scheduleDraw();

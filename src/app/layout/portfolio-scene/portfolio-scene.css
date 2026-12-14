@@ -11,14 +11,34 @@
   background-color: var(--portfolio-graphite);
 }
 
-.portfolio-stage {
+.portfolio-stage,
+.assembly-link {
   position: sticky;
   inset-block-start: var(--nav-height);
-  z-index: -1;
   block-size: var(--portfolio-viewport);
   margin-block-end: calc(-1 * var(--portfolio-viewport));
   overflow: clip;
   pointer-events: none;
+}
+
+.assembly-link {
+  display: block;
+  z-index: 1;
+  inline-size: 100%;
+  opacity: 0;
+  color: var(--color-lime);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.assembly-link path {
+  stroke-width: 1.25;
+}
+
+.portfolio-stage {
+  z-index: -1;
   background: radial-gradient(
     ellipse at 63% 31%,
     #142524,

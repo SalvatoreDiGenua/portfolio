@@ -334,6 +334,7 @@ app-footer {
   .hero-copy:has(:focus-visible) {
     opacity: 1 !important;
     transform: none !important;
+    translate: none !important;
   }
 }
 @media (max-width: 40rem) {

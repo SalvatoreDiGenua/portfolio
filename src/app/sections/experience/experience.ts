@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
+import { LanguageService } from '../../core/i18n/language.service';
 import { EXPERIENCES } from '../../core/profile.data';
 
 @Component({
@@ -9,5 +10,6 @@ import { EXPERIENCES } from '../../core/profile.data';
   host: { class: 'block' },
 })
 export class ExperienceComponent {
+  protected readonly languageService = inject(LanguageService);
   readonly experiences = EXPERIENCES;
 }

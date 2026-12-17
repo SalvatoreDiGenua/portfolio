@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T13:05:47.313Z",
+  "title": "Design System: Salvatore Di Genua",
+  "extensions": {
+    "colorMeta": {
+      "lime": {
+        "displayName": "Verde segnale",
+        "role": "primary",
+        "canonical": "#8dffd4",
+        "tonalRamp": [
+          "oklch(15% 0.0292 167.17)",
+          "oklch(26% 0.0608 167.17)",
+          "oklch(38% 0.0912 167.17)",
+          "oklch(49% 0.1216 167.17)",
+          "oklch(61% 0.1216 167.17)",
+          "oklch(72% 0.1034 167.17)",
+          "oklch(84% 0.0669 167.17)",
+          "oklch(95% 0.0243 167.17)"
+        ]
+      },
+      "lime-hover": {
+        "displayName": "Verde segnale chiaro",
+        "role": "primary",
+        "canonical": "#c3ffe8",
+        "tonalRamp": [
+          "oklch(15% 0.0163 169.34)",
+          "oklch(26% 0.0339 169.34)",
+          "oklch(38% 0.0509 169.34)",
+          "oklch(49% 0.0679 169.34)",
+          "oklch(61% 0.0679 169.34)",
+          "oklch(72% 0.0577 169.34)",
+          "oklch(84% 0.0373 169.34)",
+          "oklch(95% 0.0136 169.34)"
+        ]
+      },
+      "ink": {
+        "displayName": "Inchiostro verde",
+        "role": "neutral",
+        "canonical": "#10241e",
+        "tonalRamp": [
+          "oklch(15% 0.0069 172.41)",
+          "oklch(26% 0.0144 172.41)",
+          "oklch(38% 0.0216 172.41)",
+          "oklch(49% 0.0287 172.41)",
+          "oklch(61% 0.0287 172.41)",
+          "oklch(72% 0.0244 172.41)",
+          "oklch(84% 0.0158 172.41)",
+          "oklch(95% 0.0057 172.41)"
+        ]
+      },
+      "emerald": {
+        "displayName": "Smeraldo",
+        "role": "secondary",
+        "canonical": "#064e3b",
+        "tonalRamp": [
+          "oklch(15% 0.0175 168.94)",
+          "oklch(26% 0.0365 168.94)",
+          "oklch(38% 0.0548 168.94)",
+          "oklch(49% 0.0730 168.94)",
+          "oklch(61% 0.0730 168.94)",
+          "oklch(72% 0.0621 168.94)",
+          "oklch(84% 0.0402 168.94)",
+          "oklch(95% 0.0146 168.94)"
+        ]
+      },
+      "emerald-line": {
+        "displayName": "Verde salvia",
+        "role": "secondary",
+        "canonical": "#70a694",
+        "tonalRamp": [
+          "oklch(15% 0.0152 171.49)",
+          "oklch(26% 0.0316 171.49)",
+          "oklch(38% 0.0474 171.49)",
+          "oklch(49% 0.0632 171.49)",
+          "oklch(61% 0.0632 171.49)",
+          "oklch(72% 0.0537 171.49)",
+          "oklch(84% 0.0348 171.49)",
+          "oklch(95% 0.0126 171.49)"
+        ]
+      },
+      "emerald-soft": {
+        "displayName": "Verde tenue",
+        "role": "secondary",
+        "canonical": "#d2e9e0",
+        "tonalRamp": [
+          "oklch(15% 0.0065 170.25)",
+          "oklch(26% 0.0136 170.25)",
+          "oklch(38% 0.0204 170.25)",
+          "oklch(49% 0.0272 170.25)",
+          "oklch(61% 0.0272 170.25)",
+          "oklch(72% 0.0231 170.25)",
+          "oklch(84% 0.0149 170.25)",
+          "oklch(95% 0.0054 170.25)"
+        ]
+      },
+      "on-emerald": {
+        "displayName": "Bianco della navigazione",
+        "role": "neutral",
+        "canonical": "#f2f7f5",
+        "tonalRamp": [
+          "oklch(15% 0.0014 170.45)",
+          "oklch(26% 0.0030 170.45)",
+          "oklch(38% 0.0044 170.45)",
+          "oklch(49% 0.0059 170.45)",
+          "oklch(61% 0.0059 170.45)",
+          "oklch(72% 0.0050 170.45)",
+          "oklch(84% 0.0033 170.45)",
+          "oklch(95% 0.0012 170.45)"
+        ]
+      },
+      "portfolio-graphite": {
+        "displayName": "Nero carbone",
+        "role": "neutral",
+        "canonical": "#090c10",
+        "tonalRamp": [
+          "oklch(15% 0.0024 255.44)",
+          "oklch(26% 0.0050 255.44)",
+          "oklch(38% 0.0075 255.44)",
+          "oklch(49% 0.0100 255.44)",
+          "oklch(61% 0.0100 255.44)",
+          "oklch(72% 0.0085 255.44)",
+          "oklch(84% 0.0055 255.44)",
+          "oklch(95% 0.0020 255.44)"
+        ]
+      },
+      "portfolio-ivory": {
+        "displayName": "Bianco caldo",
+        "role": "neutral",
+        "canonical": "#f5f4ed",
+        "tonalRamp": [
+          "oklch(15% 0.0022 99.98)",
+          "oklch(26% 0.0047 99.98)",
+          "oklch(38% 0.0070 99.98)",
+          "oklch(49% 0.0093 99.98)",
+          "oklch(61% 0.0093 99.98)",
+          "oklch(72% 0.0079 99.98)",
+          "oklch(84% 0.0051 99.98)",
+          "oklch(95% 0.0019 99.98)"
+        ]
+      },
+      "portfolio-muted": {
+        "displayName": "Grigio chiaro",
+        "role": "neutral",
+        "canonical": "#d7dbd5",
+        "tonalRamp": [
+          "oklch(15% 0.0022 134.88)",
+          "oklch(26% 0.0046 134.88)",
+          "oklch(38% 0.0069 134.88)",
+          "oklch(49% 0.0092 134.88)",
+          "oklch(61% 0.0092 134.88)",
+          "oklch(72% 0.0078 134.88)",
+          "oklch(84% 0.0050 134.88)",
+          "oklch(95% 0.0018 134.88)"
+        ]
+      },
+      "scene-ink": {
+        "displayName": "Fondo della scena",
+        "role": "neutral",
+        "canonical": "rgb(6 10 14 / 94%)",
+        "tonalRamp": [
+          "oklch(15% 0.0028 244.94)",
+          "oklch(26% 0.0058 244.94)",
+          "oklch(38% 0.0087 244.94)",
+          "oklch(49% 0.0116 244.94)",
+          "oklch(61% 0.0116 244.94)",
+          "oklch(72% 0.0099 244.94)",
+          "oklch(84% 0.0064 244.94)",
+          "oklch(95% 0.0023 244.94)"
+        ]
+      },
+      "scene-veil": {
+        "displayName": "Velatura",
+        "role": "neutral",
+        "canonical": "rgb(6 10 14 / 82%)",
+        "tonalRamp": [
+          "oklch(15% 0.0028 244.94)",
+          "oklch(26% 0.0058 244.94)",
+          "oklch(38% 0.0087 244.94)",
+          "oklch(49% 0.0116 244.94)",
+          "oklch(61% 0.0116 244.94)",
+          "oklch(72% 0.0099 244.94)",
+          "oklch(84% 0.0064 244.94)",
+          "oklch(95% 0.0023 244.94)"
+        ]
+      },
+      "scene-edge": {
+        "displayName": "Filetto traslucido",
+        "role": "primary",
+        "canonical": "rgb(141 255 212 / 35%)",
+        "tonalRamp": [
+          "oklch(15% 0.0292 167.17)",
+          "oklch(26% 0.0608 167.17)",
+          "oklch(38% 0.0912 167.17)",
+          "oklch(49% 0.1216 167.17)",
+          "oklch(61% 0.1216 167.17)",
+          "oklch(72% 0.1034 167.17)",
+          "oklch(84% 0.0669 167.17)",
+          "oklch(95% 0.0243 167.17)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Nome",
+        "purpose": "Nome e cognome nella prima scena."
+      },
+      "role": {
+        "displayName": "Ruolo",
+        "purpose": "Qualifica sotto il nome."
+      },
+      "headline": {
+        "displayName": "Capitolo",
+        "purpose": "Titoli delle sezioni principali."
+      },
+      "title": {
+        "displayName": "Progetto",
+        "purpose": "Titoli della griglia ampia."
+      },
+      "body": {
+        "displayName": "Testo",
+        "purpose": "Testo base dei contenuti."
+      },
+      "label": {
+        "displayName": "Componente",
+        "purpose": "Numero e nome del pezzo."
+      },
+      "nav": {
+        "displayName": "Navigazione",
+        "purpose": "Voci del menu esteso."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hero-copy",
+        "value": "0 2px 12px var(--portfolio-graphite)",
+        "purpose": "Testo introduttivo"
+      },
+      {
+        "name": "portfolio-heading",
+        "value": "0 3px 14px var(--portfolio-graphite)",
+        "purpose": "Testo del capitolo"
+      }
+    ],
+    "motion": [
+      {
+        "name": "entry",
+        "value": "power2.out",
+        "purpose": "Ingresso dei contenuti"
+      },
+      {
+        "name": "exit",
+        "value": "power1.inOut",
+        "purpose": "Uscita del capitolo"
+      },
+      {
+        "name": "exit-scale",
+        "value": "0.97",
+        "purpose": "Scala finale del capitolo"
+      },
+      {
+        "name": "exit-y",
+        "value": "-5svh",
+        "purpose": "Spostamento finale"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "projects-max",
+        "value": "59.99rem"
+      },
+      {
+        "name": "career-max",
+        "value": "40rem"
+      },
+      {
+        "name": "links-max",
+        "value": "22.5rem"
+      },
+      {
+        "name": "landscape-max-height",
+        "value": "33rem"
+      },
+      {
+        "name": "compact-max-height",
+        "value": "48rem"
+      },
+      {
+        "name": "max-aspect-ratio",
+        "value": "3/5"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Link principale",
+      "kind": "button",
+      "refersTo": "primary-link",
+      "description": "Azione principale di apertura e contatto.",
+      "html": "<div class=\"ds-demo\"><a href=\"#projects\" class=\"ds-main\">Vedi i progetti</a></div>",
+      "css": ".ds-demo{font:400 1rem/1.5 var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:var(--portfolio-ivory,#f5f4ed);background:var(--portfolio-graphite,#090c10);padding:1rem}.ds-demo :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-demo a:active,.ds-demo button:active,.ds-demo summary:active{opacity:1}.ds-main{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.625rem 1.25rem;font-weight:700;color:var(--color-ink,#10241e);background:var(--color-lime,#8dffd4);text-decoration:none}.ds-main:hover{background:var(--color-lime-hover,#c3ffe8)}.ds-demo .ds-main:active{background:var(--color-emerald,#064e3b);color:var(--color-on-emerald,#f2f7f5)}"
+    },
+    {
+      "name": "Link testuale",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Azione secondaria nella prima scena.",
+      "html": "<div class=\"ds-demo\"><a href=\"#about\" class=\"ds-link\">Chi sono</a></div>",
+      "css": ".ds-demo{font:400 1rem/1.5 var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:var(--portfolio-ivory,#f5f4ed);background:var(--portfolio-graphite,#090c10);padding:1rem}.ds-demo :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-demo a:active,.ds-demo button:active,.ds-demo summary:active{opacity:1}.ds-link{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}.ds-link:hover{text-decoration-thickness:2px}"
+    },
+    {
+      "name": "Navigazione",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "La sottolineatura indica la sezione corrente.",
+      "html": "<div class=\"ds-demo\"><nav class=\"ds-nav\"><a href=\"#about\">Chi sono</a><a href=\"#projects\" aria-current=\"location\">Progetti</a><a href=\"#contact\">Contatti</a></nav></div>",
+      "css": ".ds-demo{font:400 1rem/1.5 var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:var(--portfolio-ivory,#f5f4ed);background:var(--portfolio-graphite,#090c10);padding:1rem}.ds-demo :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-demo a:active,.ds-demo button:active,.ds-demo summary:active{opacity:1}.ds-nav{display:flex;flex-wrap:wrap;gap:1.25rem;color:var(--color-on-emerald,#f2f7f5)}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.5rem 0;font:500 .875rem/1.25rem var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:inherit;text-decoration:none;text-underline-offset:4px}.ds-nav a:hover{text-decoration:underline}.ds-nav a[aria-current]{color:var(--color-lime,#8dffd4);text-decoration:underline 2px}"
+    },
+    {
+      "name": "Etichetta hardware",
+      "kind": "custom",
+      "refersTo": "part-name",
+      "description": "Identifica il pezzo sopra il titolo.",
+      "html": "<div class=\"ds-demo\"><span class=\"ds-part\">02 / SSD M.2</span></div>",
+      "css": ".ds-demo{font:400 1rem/1.5 var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:var(--portfolio-ivory,#f5f4ed);background:var(--portfolio-graphite,#090c10);padding:1rem}.ds-demo :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-demo a:active,.ds-demo button:active,.ds-demo summary:active{opacity:1}.ds-part{display:flex;align-items:center;justify-content:center;gap:.8rem;color:var(--color-lime,#8dffd4);font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:.72rem}.ds-part:before,.ds-part:after{content:\"\";width:1.75rem;height:1px;background:currentColor}"
+    },
+    {
+      "name": "Ventole",
+      "kind": "button",
+      "refersTo": "fan-toggle",
+      "description": "Comando visibile nella scena interattiva.",
+      "html": "<div class=\"ds-demo\"><button class=\"ds-fan\" aria-label=\"Ferma le ventole\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 5h4v14H6zm8 0h4v14h-4z\"/></svg></button></div>",
+      "css": ".ds-demo{font:400 1rem/1.5 var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:var(--portfolio-ivory,#f5f4ed);background:var(--portfolio-graphite,#090c10);padding:1rem}.ds-demo :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-demo a:active,.ds-demo button:active,.ds-demo summary:active{opacity:1}.ds-fan{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--color-emerald-line,#70a694);color:var(--color-lime,#8dffd4);background:var(--scene-ink,rgb(6 10 14 / 94%));cursor:pointer}.ds-fan:hover{background:var(--color-ink,#10241e)}.ds-demo .ds-fan:active{color:var(--color-lime,#8dffd4)}"
+    },
+    {
+      "name": "Progetto in sviluppo",
+      "kind": "custom",
+      "refersTo": "project",
+      "description": "Articolo con stato e approfondimento nativo.",
+      "html": "<div class=\"ds-demo\"><article class=\"ds-project\" id=\"agentic-rag\"><h3>Agentic RAG Platform</h3><p>Una chat in Python per interrogare i PDF e risalire alle pagine citate.</p><div>In sviluppo</div><details><summary>Dettagli</summary>Sto sviluppando un assistente che cerca in più PDF i passaggi utili per rispondere a una domanda. Prima di citare una pagina, l’agente controlla se il testo sostiene la risposta.</details></article></div>",
+      "css": ".ds-demo{font:400 1rem/1.5 var(--font-body,'Plus Jakarta Sans', system-ui, sans-serif);color:var(--portfolio-ivory,#f5f4ed);background:var(--portfolio-graphite,#090c10);padding:1rem}.ds-demo :focus-visible{outline:2px solid currentColor;outline-offset:4px}.ds-demo a:active,.ds-demo button:active,.ds-demo summary:active{opacity:1}.ds-project{border-top:1px solid var(--color-emerald-line,#70a694);padding-top:1.2rem}.ds-project h3{margin:0;font:400 clamp(1.35rem,2.1vw,1.9rem)/1.17 var(--font-display,Outfit,system-ui,sans-serif);letter-spacing:-.025em}.ds-project:target,.ds-project:target h3{border-color:var(--color-lime,#8dffd4)}.ds-project:target h3{color:var(--color-lime,#8dffd4)}.ds-project p{margin:.7rem 0 0;min-height:4.7em;color:var(--portfolio-muted,#d7dbd5);line-height:1.55}.ds-project div,.ds-project summary{color:var(--color-lime,#8dffd4);min-height:44px;font-size:.925rem;font-weight:600;box-sizing:border-box}.ds-project div{display:flex;align-items:center}.ds-project details{font-size:.94rem}.ds-project details[open]{padding-bottom:1rem}.ds-project summary{cursor:pointer;padding:.6rem 0}.ds-project summary:hover{text-decoration:underline;text-underline-offset:.2em}.ds-demo .ds-project summary:active{color:var(--color-lime,#8dffd4)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il PC in costruzione",
+    "overview": "Ogni sezione aggiunge un componente al PC. Lo scorrimento accompagna l’assemblaggio con un ritmo cinematografico. Durante la lettura il testo si ferma e lascia il tempo di esplorare i dettagli.\n\nLa profondità viene dall’hardware e dalle velature scure. I comandi restano piatti e la pagina mantiene una scena continua, anche quando si passa dalla presentazione personale alla griglia dei progetti.",
+    "keyCharacteristics": [
+      "Scena a strati e comandi essenziali.",
+      "Verde segnale per orientarsi e agire.",
+      "Numero e nome del pezzo sopra il titolo di ogni capitolo."
+    ],
+    "rules": [],
+    "dos": [
+      "Do mantenere il testo leggibile sopra la scena anche durante l’ingresso e con il focus da tastiera.",
+      "Do verificare i titoli in italiano e inglese e le immagini verticali con movimento ridotto."
+    ],
+    "donts": [
+      "Don't frammentare la scena con riquadri rialzati o ombre sui singoli progetti.",
+      "Don't affidare la sezione corrente al solo colore. Conservare la sottolineatura da 2px."
+    ]
+  }
+}

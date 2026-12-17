@@ -8,6 +8,7 @@ export interface Profile {
 }
 
 export interface ExperienceItem {
+  readonly id: string;
   readonly key: string;
   readonly tags: readonly string[];
 }
@@ -42,14 +43,17 @@ export const PROFILE: Profile = {
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'orbyta',
     key: 'experience.items.orbyta',
     tags: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'STOMP'],
   },
   {
+    id: 'scai',
     key: 'experience.items.scai',
     tags: ['Angular', 'RxJS', 'Micro-Frontend', 'Cypress', 'Team Leadership'],
   },
   {
+    id: 'acca',
     key: 'experience.items.acca',
     tags: ['Angular', 'Node.js', 'Express.js', 'Socket.IO', 'MySQL'],
   },
@@ -63,49 +67,46 @@ export const EDUCATION: EducationItem[] = [
 
 export const SKILLS: SkillGroup[] = [
   {
-    key: 'skills.groups.backend',
-    items: ['node', 'express', 'rest', 'mysql', 'socket', 'stomp'],
-  },
-  {
-    key: 'skills.groups.ai',
-    items: ['rag', 'mcp'],
+    key: 'skills.groups.methods',
+    items: ['requirements', 'architecture', 'leadership', 'mentoring', 'scrum'],
   },
   {
     key: 'skills.groups.frontend',
     items: [
       'angular',
       'typescript',
+      'rxjs',
+      'microfrontend',
       'signals',
       'standalone',
       'changeDetection',
-      'rxjs',
       'state',
-      'microfrontend',
       'react',
     ],
+  },
+  {
+    key: 'skills.groups.backend',
+    items: ['node', 'rest', 'mysql', 'socket', 'express', 'stomp'],
+  },
+  {
+    key: 'skills.groups.testing',
+    items: ['cypress', 'review', 'karma', 'refactoring'],
   },
   {
     key: 'skills.groups.ui',
     items: [
       'html',
       'css',
-      'scss',
       'tailwind',
       'material',
+      'scss',
       'primeng',
       'bootstrap',
       'mui',
       'devexpress',
     ],
   },
-  {
-    key: 'skills.groups.testing',
-    items: ['cypress', 'karma', 'review', 'refactoring'],
-  },
-  {
-    key: 'skills.groups.methods',
-    items: ['scrum', 'leadership', 'mentoring'],
-  },
+  { key: 'skills.groups.ai', items: ['rag', 'mcp'] },
 ];
 
 export const AI_TOOL_GROUPS = [

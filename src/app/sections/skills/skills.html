@@ -13,33 +13,62 @@
       </h2>
     </header>
     <dl class="portfolio-content divide-y divide-emerald-line">
-      @for (group of skillGroups; track group.key; let first = $first) {
+      @for (group of skillGroups; track group.key) {
         <div
           class="grid gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6"
         >
-          <dt
-            class="flex items-start gap-2 font-display text-xl font-semibold leading-tight"
-          >
-            @if (first) {
-              <svg
-                class="mt-0.5 size-5 shrink-0 text-emerald-soft"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <use href="/icons/tabler-outline.svg#stack-2"></use>
-              </svg>
-            }
+          <dt class="font-display text-xl font-semibold leading-tight">
             {{ group.key + '.title' | transloco }}
           </dt>
-          <dd>
+          <dd class="min-w-0">
             <ul
               class="flex flex-wrap gap-x-4 gap-y-1 leading-relaxed portfolio-muted"
             >
-              @for (item of group.items; track item) {
+              @for (item of group.items.slice(0, 4); track item) {
                 <li>{{ group.key + '.items.' + item | transloco }}</li>
               }
             </ul>
+            @if (group.items.length > 4) {
+              <details>
+                <summary
+                  class="min-h-11 w-fit cursor-pointer py-2.5 text-sm font-semibold text-lime hover:underline"
+                >
+                  {{ 'skills.more' | transloco }} ({{ group.items.length - 4 }})
+                  <span class="sr-only">
+                    {{ group.key + '.title' | transloco }}
+                  </span>
+                </summary>
+                <ul
+                  class="flex flex-wrap gap-x-4 gap-y-1 leading-relaxed portfolio-muted"
+                >
+                  @for (item of group.items.slice(4); track item) {
+                    <li>{{ group.key + '.items.' + item | transloco }}</li>
+                  }
+                </ul>
+              </details>
+            }
+            @if (group.key === 'skills.groups.methods') {
+              <a
+                class="text-link text-emerald-soft"
+                [href]="languageService.sectionHref('#orbyta')"
+              >
+                {{ 'skills.groups.methods.orbyta' | transloco }}
+              </a>
+              <a
+                class="text-link text-emerald-soft"
+                [href]="languageService.sectionHref('#scai')"
+              >
+                {{ 'skills.groups.methods.scai' | transloco }}
+              </a>
+            }
+            @if (group.key === 'skills.groups.testing') {
+              <a
+                class="text-link text-emerald-soft"
+                [href]="languageService.sectionHref('#scai')"
+              >
+                {{ 'skills.groups.testing.scai' | transloco }}
+              </a>
+            }
             @if (group.key === 'skills.groups.ai') {
               <a
                 [href]="languageService.sectionHref('#' + upcoming.id)"

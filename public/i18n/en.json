@@ -36,7 +36,7 @@
     "technologies": "Technologies",
     "ariaLinkedIn": "Salvatore Di Genua's LinkedIn profile (opens in a new tab)",
     "profile": {
-      "summary": "I’ve been building software since 2019. I’ve led a team of developers, introduced automated testing and mentored colleagues through code reviews. I’m also interested in computer hardware and artificial intelligence."
+      "summary": "I’ve been building software since 2019. At Orbyta Tech, I take client requests from analysis through implementation. At SCAI Tecno, I led the frontend team and mentored colleagues through code reviews. I’m interested in hardware and AI."
     },
     "ariaGitHub": "Salvatore Di Genua’s GitHub profile (opens in a new tab)",
     "location": "Montella, Campania, Italy",
@@ -44,7 +44,7 @@
     "companies": "Companies"
   },
   "skills": {
-    "title": "Technical skills",
+    "title": "Skills and leadership",
     "groups": {
       "frontend": {
         "title": "Frontend",
@@ -81,7 +81,8 @@
           "karma": "Karma / Jasmine",
           "review": "Code review",
           "refactoring": "Refactoring"
-        }
+        },
+        "scai": "Cypress testing at SCAI Tecno"
       },
       "backend": {
         "title": "Backend and data",
@@ -95,13 +96,17 @@
         }
       },
       "methods": {
-        "title": "Team practices",
+        "title": "Technical leadership",
         "items": {
           "scrum": "Scrum / Agile",
           "cicd": "CI/CD",
           "leadership": "Team leadership",
-          "mentoring": "Technical mentoring"
-        }
+          "mentoring": "Technical mentoring",
+          "requirements": "Requirements analysis",
+          "architecture": "Application architecture"
+        },
+        "orbyta": "Orbyta Tech · From request to code",
+        "scai": "SCAI Tecno · Team leadership and mentoring"
       },
       "ai": {
         "title": "AI and document search",
@@ -110,7 +115,8 @@
           "mcp": "Model Context Protocol (MCP)"
         }
       }
-    }
+    },
+    "more": "More skills"
   },
   "experience": {
     "title": "Work experience",
@@ -119,13 +125,13 @@
         "role": "Senior IT Consultant - Frontend & Application Architecture",
         "company": "Orbyta Tech",
         "period": "2025 to present",
-        "description": "I work with clients to define application architecture and set release priorities. I design web interfaces and integrate them with backend services to keep data up to date in real time."
+        "description": "I review each client request and turn it into code changes. I agree on architecture and release priorities with the client. I design web interfaces and connect them to backend services for real-time updates."
       },
       "scai": {
         "role": "Senior Frontend Developer & Team Lead",
         "company": "SCAI Tecno",
         "period": "2023–2025",
-        "description": "I led the frontend team for a debt collection application built with Angular micro frontends. I added end-to-end tests in Cypress for the main workflows and mentored developers through code reviews."
+        "description": "I led the frontend team for a debt collection application built with Angular micro frontends. I mentored developers through code reviews and introduced end-to-end Cypress tests for the main workflows."
       },
       "acca": {
         "role": "Full Stack Developer",
@@ -133,10 +139,11 @@
         "period": "2019–2023",
         "description": "I built a Kanban board for usBIM.com with Angular, RxJS, Angular Material and DevExpress. I integrated REST APIs using Node.js and Express, worked with MySQL for data storage and used Socket.IO to update the board in real time."
       }
-    }
+    },
+    "skills": "Technical leadership skills"
   },
   "projects": {
-    "title": "Software projects",
+    "title": "Personal projects",
     "angular": {
       "description": "This starter uses Angular Signals and Signal Forms. The server renders the initial HTML and the browser reuses it during hydration. Lazy loading, Tailwind CSS and SEO metadata are already configured.",
       "stack": "Inside the starter",

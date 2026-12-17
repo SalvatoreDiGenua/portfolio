@@ -36,7 +36,7 @@
     "technologies": "Tecnologie",
     "ariaLinkedIn": "Profilo LinkedIn di Salvatore Di Genua (apre in una nuova scheda)",
     "profile": {
-      "summary": "Sviluppo software dal 2019. Ho guidato un team, introdotto test automatici e affiancato i colleghi nella revisione del codice. Mi appassionano anche l’hardware e l’intelligenza artificiale."
+      "summary": "Sviluppo software dal 2019. In Orbyta Tech seguo le richieste dei clienti dall’analisi al codice. In SCAI Tecno ho guidato il team frontend e affiancato i colleghi nelle revisioni del codice. Mi appassionano l’hardware e l’intelligenza artificiale."
     },
     "ariaGitHub": "GitHub di Salvatore Di Genua (apre in una nuova scheda)",
     "location": "Montella, Campania, Italia",
@@ -44,7 +44,7 @@
     "companies": "Aziende"
   },
   "skills": {
-    "title": "Competenze tecniche",
+    "title": "Competenze e leadership",
     "groups": {
       "frontend": {
         "title": "Frontend",
@@ -81,7 +81,8 @@
           "karma": "Karma / Jasmine",
           "review": "Revisione del codice",
           "refactoring": "Refactoring"
-        }
+        },
+        "scai": "I test con Cypress in SCAI Tecno"
       },
       "backend": {
         "title": "Backend e dati",
@@ -95,13 +96,17 @@
         }
       },
       "methods": {
-        "title": "Metodo e team",
+        "title": "Leadership tecnica",
         "items": {
           "scrum": "Scrum / Agile",
           "cicd": "CI/CD",
           "leadership": "Guida del team",
-          "mentoring": "Mentoring tecnico"
-        }
+          "mentoring": "Mentoring tecnico",
+          "requirements": "Analisi dei requisiti",
+          "architecture": "Architettura applicativa"
+        },
+        "orbyta": "Orbyta Tech · Dalla richiesta al codice",
+        "scai": "SCAI Tecno · Guida del team e mentoring"
       },
       "ai": {
         "title": "AI e ricerca documentale",
@@ -110,7 +115,8 @@
           "mcp": "Model Context Protocol (MCP)"
         }
       }
-    }
+    },
+    "more": "Altre competenze"
   },
   "experience": {
     "title": "Esperienza professionale",
@@ -119,13 +125,13 @@
         "role": "Senior IT Consultant - Frontend & Application Architecture",
         "company": "Orbyta Tech",
         "period": "Dal 2025",
-        "description": "Definisco con i clienti l’architettura delle applicazioni e le priorità di rilascio. Progetto le interfacce web e le integro con i servizi backend per mantenere i dati aggiornati in tempo reale."
+        "description": "Analizzo ogni richiesta del cliente e la traduco in modifiche al codice. Concordo con il cliente le scelte architetturali e le priorità di rilascio. Progetto le interfacce web e le collego ai servizi backend per aggiornare i dati in tempo reale."
       },
       "scai": {
         "role": "Senior Frontend Developer & Team Lead",
         "company": "SCAI Tecno",
         "period": "2023–2025",
-        "description": "Ho guidato il team frontend di un’applicazione per il recupero crediti, organizzata in micro frontend Angular. Ho introdotto test end-to-end con Cypress sui flussi principali e ho affiancato gli sviluppatori nella revisione del codice."
+        "description": "Ho guidato il team frontend di un’applicazione per il recupero crediti basata su micro frontend Angular. Ho affiancato gli sviluppatori nelle revisioni del codice e introdotto test end-to-end con Cypress sui flussi principali."
       },
       "acca": {
         "role": "Full Stack Developer",
@@ -133,10 +139,11 @@
         "period": "2019–2023",
         "description": "Per usBIM.com ho sviluppato una bacheca Kanban con Angular, RxJS, Angular Material e DevExpress. Ho integrato le API REST con Node.js ed Express, gestito i dati in MySQL e usato Socket.IO per aggiornare la bacheca in tempo reale."
       }
-    }
+    },
+    "skills": "Competenze di leadership tecnica"
   },
   "projects": {
-    "title": "Progetti software",
+    "title": "Progetti personali",
     "angular": {
       "description": "Il server genera l’HTML iniziale e il browser lo riutilizza grazie all’hydration. Il progetto include Signals, Signal Forms, caricamento differito, Tailwind CSS e metadati SEO.",
       "stack": "Dentro lo starter",

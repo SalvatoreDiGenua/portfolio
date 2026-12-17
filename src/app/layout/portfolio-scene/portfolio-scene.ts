@@ -81,9 +81,7 @@ export class PortfolioSceneComponent {
       }),
     );
     if (stops.length < 2) return;
-    const contactHeading = main.querySelector<HTMLElement>(
-      '#contact .portfolio-heading',
-    );
+    let contactHeading: HTMLElement | null = null;
     const motion = viewport.matchMedia('(prefers-reduced-motion: reduce)');
     const lifetime = new AbortController();
     const { signal } = lifetime;
@@ -106,6 +104,12 @@ export class PortfolioSceneComponent {
       const readingLine = stageTop + 16;
       // The footer takes space from the last shot. Measure against the
       // untransformed heading so the entire case stays above the copy.
+      // Hydration can replace the server-rendered heading after setup.
+      if (!contactHeading?.isConnected) {
+        contactHeading = main.querySelector<HTMLElement>(
+          '#contact .portfolio-heading',
+        );
+      }
       const height = stage.clientHeight;
       const offset = anchors[last] - stageTop;
       const displayHeight =

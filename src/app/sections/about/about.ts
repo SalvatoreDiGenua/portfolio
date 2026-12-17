@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
+import { LanguageService } from '../../core/i18n/language.service';
 import { EXPERIENCES, PROFILE } from '../../core/profile.data';
 
 @Component({
@@ -8,6 +9,7 @@ import { EXPERIENCES, PROFILE } from '../../core/profile.data';
   templateUrl: './about.html',
 })
 export class AboutComponent {
+  protected readonly languageService = inject(LanguageService);
   readonly profile = PROFILE;
   readonly stats = [
     { value: '2019', key: 'about.since' },

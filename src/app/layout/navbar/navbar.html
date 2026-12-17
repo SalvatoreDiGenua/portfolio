@@ -27,20 +27,29 @@
       }
     </ul>
     <div class="flex items-center gap-2 lg:ml-4">
-      <a
-        [href]="languageService.alternatePath()"
-        [attr.hreflang]="languageService.alternateLanguage()"
-        class="nav-link px-2 text-sm"
-        (click)="toggleLanguage($event)"
-        aria-describedby="language-switch-hint"
-      >
-        <span [class.font-bold]="languageService.language() === 'it'">IT</span>
-        <span class="px-1 text-emerald-soft">&ngsp;/&ngsp;</span>
-        <span [class.font-bold]="languageService.language() === 'en'">EN</span>
-      </a>
-      <span id="language-switch-hint" class="sr-only">
-        {{ 'nav.ariaLangSwitch' | transloco }}
-      </span>
+      <div class="flex items-center text-sm">
+        <span
+          class="grid size-11 place-items-center font-bold text-lime"
+          [class.order-last]="languageService.language() === 'en'"
+          aria-current="true"
+        >
+          {{ languageService.language().toUpperCase() }}
+        </span>
+        <span class="text-emerald-soft" aria-hidden="true">/</span>
+        <a
+          [href]="languageService.alternatePath()"
+          [attr.hreflang]="languageService.alternateLanguage()"
+          class="nav-link size-11 justify-center underline"
+          [class.order-first]="languageService.language() === 'en'"
+          (click)="toggleLanguage($event)"
+          aria-describedby="language-switch-hint"
+        >
+          {{ languageService.alternateLanguage().toUpperCase() }}
+        </a>
+        <span id="language-switch-hint" class="sr-only">
+          {{ 'nav.ariaLangSwitch' | transloco }}
+        </span>
+      </div>
       <button
         #menuButton
         type="button"

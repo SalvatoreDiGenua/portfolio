@@ -38,6 +38,7 @@
     --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
     --font-display: 'Outfit', system-ui, sans-serif;
     --nav-height: 4.5rem;
+    --anchor-gap: calc(var(--nav-height) + 0.75rem);
     --portfolio-graphite: #090c10;
     --portfolio-ivory: #f5f4ed;
     --portfolio-muted: #d7dbd5;
@@ -64,8 +65,12 @@
 
   html {
     overflow-x: clip;
-    scroll-padding-top: calc(var(--nav-height) + 0.75rem);
     scroll-behavior: smooth;
+  }
+
+  /* Keep the sticky language switch outside the content scroll offset. */
+  :where(main, main [id], main a, main button, main summary, app-footer a) {
+    scroll-margin-block-start: var(--anchor-gap);
   }
 
   body {
@@ -111,6 +116,10 @@
 
   .primary-link {
     @apply inline-flex min-h-11 w-fit items-center bg-lime px-5 py-2.5 font-bold text-ink hover:bg-lime-hover active:bg-emerald active:text-emerald-foreground;
+  }
+
+  .primary-link:focus-visible {
+    outline-color: var(--color-on-emerald);
   }
 
   .text-link {
@@ -273,6 +282,9 @@ app-footer {
 .career-step {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
+.career-step:target h3 {
+  color: var(--color-lime);
+}
 .study-step {
   gap: 0.25rem;
   text-align: center;
@@ -323,6 +335,11 @@ app-footer {
   .portfolio-scene:not(.static-portfolio) .scene-sheet {
     position: sticky;
     inset-block-start: var(--sheet-top, var(--nav-height));
+  }
+  /* Returning from Skills, target the original row rather than the pinned exit pose. */
+  #experience .scene-sheet.departed {
+    inset-block-start: auto;
+    transform: none !important;
   }
   .portfolio-scene:not(.static-portfolio) .scene-frame:not(#contact)::after {
     content: '';

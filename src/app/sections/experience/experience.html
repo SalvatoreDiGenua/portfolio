@@ -15,7 +15,7 @@
 
     <ol class="portfolio-content divide-y divide-emerald-line">
       @for (exp of experiences; track exp.key) {
-        <li class="career-step">
+        <li class="career-step" [id]="exp.id">
           <div>
             <p class="font-bold text-emerald-soft">
               {{ exp.key + '.company' | transloco }}
@@ -42,5 +42,11 @@
         </li>
       }
     </ol>
+    <a
+      class="text-link mx-auto text-lime"
+      [href]="languageService.sectionHref('#skills')"
+    >
+      {{ 'experience.skills' | transloco }}
+    </a>
   </div>
 </section>

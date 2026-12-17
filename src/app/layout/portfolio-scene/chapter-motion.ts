@@ -3,7 +3,11 @@ import type { SceneStop } from './computer-world';
 
 const clamp = gsap.utils.clamp(0, 1);
 type Chapter = Exclude<SceneStop, 'top'>;
-type Point = { x: number; y: number; z: number };
+interface Point {
+  x: number;
+  y: number;
+  z: number;
+}
 
 // Start on the visible part of each flight. The SSD and GPU enter from
 // opposite sides. The RAM follows the second stick and the case seats early.
@@ -242,6 +246,7 @@ export function createChapters(main: HTMLElement) {
         else if (i === index - 1) time = 1 + departure;
         else if (i === index) time = incoming;
         if (sequence.time() === time) return;
+        if (id === 'experience') sheet.classList.toggle('departed', time === 2);
         if (id === 'projects') projects.classList.toggle('leaving', time > 1);
         sheet.style.pointerEvents = time < 0.66 || time > 1.42 ? 'none' : '';
         sequence.time(time);
@@ -278,6 +283,7 @@ export function createChapters(main: HTMLElement) {
       hero.style.removeProperty('pointer-events');
       chapters.forEach(({ sequence, sheet }) => {
         sequence.revert();
+        sheet.classList.remove('departed');
         sheet.style.removeProperty('pointer-events');
         sheet.style.removeProperty('--sheet-top');
       });
